@@ -168,7 +168,12 @@ def evaluate(c: Config, source: Path, out: Path, overwrite: bool = False) -> dic
         status="available",
         intervals=[],
         limitations=["Evaluation only"],
-        cohort_description=cohort["population"],
+        cohort_description=cohort["population"]
+        + (
+            f". Expected after-minus-before gap {100 * truth['naive_gap']:+.2f} pp."
+            if matched
+            else ""
+        ),
         **{k: truth[k] for k in ["target_value", "reference_value", "uplift"]},
     )
     dataset = dict(

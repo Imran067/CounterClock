@@ -32,5 +32,15 @@ def report(input: OptionPath):
     render(storage.read(input / "run.json"), input)
 
 
+@app.command()
+def obd(config: OptionPath, output: OptionPath, overwrite: bool = False):
+    from .real import obd_run
+
+    records = obd_run(load(config), output, overwrite)
+    typer.echo(records)
+    if any(r["status"] != "completed" for r in records):
+        raise typer.Exit(1)
+
+
 if __name__ == "__main__":
     app()

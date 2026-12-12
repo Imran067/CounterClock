@@ -184,4 +184,6 @@ class Config(Strict):
 
 
 def load(path: str | Path) -> Config:
+    if Path(path).suffix == ".json":
+        return Config.model_validate_json((ROOT / path).read_bytes())
     return Config.model_validate(yaml.safe_load((ROOT / path).read_text()))

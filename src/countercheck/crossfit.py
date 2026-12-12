@@ -30,7 +30,12 @@ def predictor(train: pd.DataFrame, c: Config, seed: int):
         encoder = OneHotEncoder(handle_unknown="ignore")
 
         def raw(data, a):
-            return data[columns].astype(str).assign(candidate=a)
+            frame = data[columns].astype(str).assign(candidate=a)
+            if m.feature_set == "context_and_action" and "item_context" in train.attrs:
+                candidates = np.asarray(train.attrs["item_context"])[a]
+                for j, column in enumerate(candidates.T):
+                    frame[f"item_{j}"] = column
+            return frame
 
         encoder.fit(raw(train, train.action.to_numpy()))
 

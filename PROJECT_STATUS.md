@@ -47,3 +47,7 @@ Native pooled logistic interaction and LightGBM predictors, group-safe cross-fit
 ## Stage 3 • 2026-12-12T13:53:21+05:30 • previous revision d71a3da
 
 Paired fixed/refit bootstrap, bounded IPW, schema-validated publication, diagnostics and verdict. pytest -q tests/test_inference.py passed 4. countercheck run --config configs/smoke.yaml --output artifacts/paired succeeded including HTML and PNGs. Sensitivity connection pending stage 5. Next real workflow.
+
+## Stage 4 • 2026-12-12T13:55:19+05:30 • previous revision df24279
+
+Stage 4 isolated .venv-obp already created, no active installer. uv pip install --dry-run --python .venv-obp/bin/python -r compat/requirements-obp.txt then uv pip install --python .venv-obp/bin/python -r compat/requirements-obp.txt 'torch @ https://download.pytorch.org/whl/cpu/torch-1.12.0%2Bcpu-cp310-cp310-linux_x86_64.whl' 'setuptools<81' 'statsmodels<0.15' 'matplotlib<3.8' succeeded. uv pip freeze --python .venv-obp/bin/python > compat/obp-linux-py310.txt and uv pip check --python .venv-obp/bin/python succeeded. .venv-obp/bin/python compat/parity.py passed all five fixture comparisons. .venv/bin/python compat/fetch_sample.py and .venv-obp/bin/python scripts/export_bts_policy.py succeeded. countercheck obd --config configs/obd.yaml --output artifacts/obd completed both. pytest -q tests/test_missing.py tests/test_obd.py 18 passed, pandas set_index deprecation fixed. Dashboard integration initially 1 failed 2 passed due to YAML parsing JSON tolerance 1e-08 as text. Config now uses JSON parser for replay. Next binary sensitivity.

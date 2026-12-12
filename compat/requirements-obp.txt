@@ -1,0 +1,2 @@
+# Optional legacy environment only; local solve and import verification required.
+obp==0.5.7
