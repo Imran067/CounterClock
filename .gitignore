@@ -33,3 +33,11 @@ htmlcov/
 *.key
 *.p12
 *.pfx
+
+# Local development instructions and preparation records
+AGENTS.md
+/MASTER_PROMPT.md
+/START_HERE.md
+/prompts/
+/KIT_VALIDATION.md
+/MANIFEST.json

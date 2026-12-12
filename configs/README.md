@@ -1,6 +1,6 @@
 # Experiment configurations
 
-These are initial implementation contracts. Codex must implement strict typed parsing and all declared semantics before using them. The delivered YAML files are not proof that experiments have run. Every file is self-contained; no implicit YAML inheritance is needed.
+The application validates each configuration before running. The delivered YAML files are not proof that experiments have run. Every file is self-contained; no implicit YAML inheritance is needed.
 
 | File | Purpose |
 | --- | --- |

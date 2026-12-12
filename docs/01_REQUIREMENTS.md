@@ -6,7 +6,7 @@
 
 The application must make the distinction between a policy's **value** and a policy's **effect relative to a reference** explicit. It must also show when a before/after difference is misleading and when the evidence is too weak for a verdict.
 
-This repository begins as a build instruction and scaffold kit. Features, commands, experiment results, and application screenshots become implemented or verified only when Codex actually builds and checks them. File existence alone does not establish completion.
+See [the final report](FINAL_REPORT.md) for the evidence and limitations for each requirement.
 
 ## 2. Source map and scope
 
@@ -39,7 +39,7 @@ These decisions make the plan executable. They are project design choices, not r
 | Explicit abstention | Unsupported assumptions, missing overlap, and weak information may correctly produce “no verdict.” This is a valid product behavior. |
 | Small smoke configuration plus full evaluation configuration | Fast checks make development practical; the final study uses at least 100 declared synthetic seeds. A two-seed smoke run cannot establish accuracy or coverage. |
 
-Do not add authentication, an LLM API, a database service, cloud hosting, trading execution, GPU training, or a mobile app unless a later user request requires it. Codex may need its own normal sign-in; CounterCheck's statistical application does not require an LLM key.
+Do not add authentication, an LLM API, a database service, cloud hosting, trading execution, GPU training, or a mobile app unless a later user request requires it. CounterCheck's statistical application does not require an LLM key.
 
 ## 4. Traceable requirements and acceptance evidence
 
@@ -73,7 +73,7 @@ Priority means implementation order: **P0** first demonstrable slice; **P1** sub
 | R24 | Create local Git checkpoints after verified milestones. | User-requested workflow addition | P0 onward | Inspect existing repository scope and preserve user changes. Record the local commit or exact blocker; use the user's real author identity and normal permission flow. No remote push is implied. |
 | R25 | Keep a detailed implementation and experiment history. | User-requested workflow addition | P0 onward | Append material attempts, commands, observed outcomes, failures, conclusions, and next steps to the two root journals. Separate software execution success from whether a scientific hypothesis was supported. |
 | R26 | Investigate and evaluate defensible differentiation. | Abstract p. 2 §6; user-requested explicit investigation | P2 | Follow the bounded novelty protocol, review primary prior work, evaluate at least one feasible preregistered candidate or document its exact blocker, and preserve negative findings. Do not promise a previously unknown method. |
-| R27 | Prepare and verify the local offline demonstration. | Local project goal; user-requested explicit verification | P1 onward | Record exact checks and network conditions in OFFLINE_READINESS.md. Prepare dependencies and inputs first. Keep normal hosted Codex online during application-only checks; use a saved manual rehearsal when full device disconnection is needed. |
+| R27 | Prepare and verify the local offline demonstration. | Local project goal; user-requested explicit verification | P1 onward | Record exact checks and network conditions in OFFLINE_READINESS.md. Prepare dependencies and inputs first. Use a saved manual rehearsal when full device disconnection is needed. |
 | R28 | Keep project outputs in the extracted project root. | User-requested folder-scope clarification | P0 onward | Do not create a second nested project or modify unrelated parent/sibling projects. Necessary ancestor instructions and Git/toolchain metadata follow the root instructions. This behavioral scope does not change actual filesystem permissions. |
 
 R24-R28 make the user's requested workflow explicit; they are not additional organizer judging rules. See [11_NOVELTY_PROTOCOL.md](11_NOVELTY_PROTOCOL.md) and [12_OFFLINE_DEMO_PROTOCOL.md](12_OFFLINE_DEMO_PROTOCOL.md) for the final two build stages.

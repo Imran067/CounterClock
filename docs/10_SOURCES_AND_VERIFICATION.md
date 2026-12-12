@@ -41,40 +41,9 @@ The hand-computable Simpson scenario, exact decomposition order, simulator contr
 
 The default architecture intentionally differs from the abstract's all-OBP environment: native Python 3.12 core with an optional isolated Python 3.10/OBP 0.5.7 compatibility/export environment. The latter is a local resolver task, not a verified lock. This choice is recorded in [DECISIONS.md](../DECISIONS.md). Preserve attribution and applicable notices for any datasets, source code, or prior files obtained during implementation.
 
-## Codex and environment tooling
+## Environment tooling
 
-| ID | Official documentation | Use in this kit |
-| --- | --- | --- |
-| T1 | OpenAI: [Custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md). At review this redirected to [ChatGPT Learn](https://learn.chatgpt.com/docs/agent-configuration/agents-md). | Repository guidance discovery and layering. Keep `AGENTS.md` focused; explicitly ask Codex to read the other Markdown specifications. Those filenames are project conventions. |
-| T2 | OpenAI: [Codex CLI](https://developers.openai.com/codex/cli). At review this redirected to [ChatGPT Learn](https://learn.chatgpt.com/docs/codex/cli). | Installation, sign-in, and working from a local project directory. Use the user's installed version and normal permission settings; the kit does not override them. |
-| T3 | Astral: [uv installation](https://docs.astral.sh/uv/getting-started/installation/). | Official environment-tool setup reference. No platform-specific installation was performed on the user's machine. |
-| T4 | Astral: [locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/). | Resolve real dependencies and preserve the resulting lock. `--locked` rejects an outdated lock; `--frozen` uses the existing lock without freshness checking. Verify project/lock consistency before relying on frozen installation. |
-| T5 | Astral: [installing Python](https://docs.astral.sh/uv/guides/install-python/). | `uv python install 3.12` prepares the interpreter before the standard-library kit checks. No separate Python installer is required for this setup route. |
-
-The final start guide's Codex CLI and uv installation/Python commands were rechecked against T2, T3, and T5. The startup `uv run --no-project --python 3.12` form was checked against the available CLI help; it avoids resolving this project merely to inspect the kit. Actual application dependency resolution remains Stage 1 work.
-
-The kit does not choose a Codex model, create an API key, alter account access, disable approvals, or require a custom MCP server. Local paths and ordinary repository files are sufficient for the proposed workflow. Authentication and supported commands depend on the user's current Codex installation. [T1-T2]
-
-## What was verified while preparing the kit
-
-- Both supplied PDFs were read, and the relevant problem statement, prototype expectation, abstract scope, and evaluation plan were extracted.
-- Primary methods and official dataset/library documentation were reviewed to resolve normalization, reference-value, position, compatibility, and uncertainty issues.
-- The build kit records design decisions instead of presenting them as organizer instructions or already measured results.
-- The final structure/fixture/script checks are recorded separately in [KIT_VALIDATION.md](../KIT_VALIDATION.md). Consult that file for actual commands and outcomes; this source review is not a substitute for its execution evidence.
-
-## What the local Codex build must still verify
-
-1. Resolve and lock the main environment; test installation and package entry points from a clean environment.
-2. Implement the application and meaningful statistical tests, including independent hand calculations and corner enumeration for sensitivity.
-3. Acquire/import actual OBD files, record their provenance, validate mapping/position/time eligibility, and export/audit any BTS target table.
-4. Run both available OBD directions, with real empirical reference results and honest blocked statuses for unavailable inputs.
-5. Run independent synthetic seeds for accuracy, coverage, interval width, and sensitivity behavior, retaining unsuccessful/invalid runs.
-6. Verify dashboard interactions, report exports, deterministic reruns, cache invalidation, and laptop resource use.
-7. Confirm any time-sensitive organizer deadline or submission rule only when needed, through current organizer communications.
-8. Complete the bounded novelty investigation, retain successful and unsuccessful findings in the journals, and record local Git checkpoints or blockers.
-9. Prepare and actually rehearse the offline application workflow under recorded network conditions; do not confuse it with normal hosted Codex's network needs.
-
-No runtime, benchmark, package-compatibility, coverage, or competition-state claim should exceed the evidence actually produced by these checks. Add the accessed URL/revision, retrieval date, package version, local source hash, and run identifier when implementation supplies new evidence.
+See the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/) and [locking and syncing documentation](https://docs.astral.sh/uv/concepts/projects/sync/). Local setup commands are in the [README](../README.md).
 
 ## Implementation evidence • 12 December 2026
 

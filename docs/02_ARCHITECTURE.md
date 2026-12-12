@@ -1,6 +1,6 @@
 # Architecture and implementation boundaries
 
-This document specifies the application Codex must build. The delivered folder currently supplies instructions, contracts, fixtures, and environment metadata; modules listed below are implementation targets unless already present and verified in `PROJECT_STATUS.md`.
+This document describes the planned architecture. See [project status](../PROJECT_STATUS.md) for implementation details.
 
 ## 1. Design
 
@@ -122,7 +122,7 @@ Use small defaults: two seeds and 50 bootstrap repetitions for a smoke run; one 
 
 ## 7. Dependencies
 
-The supplied `pyproject.toml` contains starting ranges. Codex must resolve them on the actual platform and create a real lock; report any required changes. Native estimates must not import `obp`. Keep optional plotting/UI dependencies out of numerical import paths where practical. Use a simple reward model if LightGBM cannot load, record the fallback, and keep the scientific test path runnable.
+The package ranges in `pyproject.toml` are resolved in `uv.lock`. Native estimates must not import `obp`. Keep optional plotting/UI dependencies out of numerical import paths where practical. Use a simple reward model if LightGBM cannot load, record the fallback, and keep the scientific test path runnable.
 
 The legacy helper may export a portable probability artifact even when the full legacy application is not installed in the main environment. Validate that artifact as untrusted numerical input. An import success is not proof that the target-policy mapping is correct.
 

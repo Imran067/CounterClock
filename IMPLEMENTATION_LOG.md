@@ -89,3 +89,8 @@ Verified the original parent and nine milestone commits with git rev-list --all 
 Prepared .gitignore, Python pin, documentation, project instructions, doctor and archived README material. Kept sources and references local. Corrected an extra trailing blank line detected by git diff --cached --check. .venv/bin/ruff check . and .venv/bin/python scripts/validate_kit.py --strict passed. The working tree and a temporary git checkout-index --all export each passed 39 tests with Python 3.12 and pytest -q. The staged export used the existing dependencies and its own src directory without local PDFs or generated data. The preparation commit follows the nine original milestones.
 
 The owner confirmed that the public Imran067/CounterClock repository is intended and authorized a normal push of main. Private documents and generated files remain local.
+
+## Public repository cleanup • 2026-12-12T14:27:26+05:30 • previous revision 0ee0c54
+
+Removed 20 internal setup files from the Git index while preserving identical local copies. Added ignore rules, archived the README appendix locally and updated public setup documentation and validation. The application, study configurations and earlier commits remain unchanged. The original public upload was verified against a fresh clone. Prior commits still contain the removed files.
+The local strict validator and Ruff passed. A temporary git checkout-index --all export passed python scripts/validate_kit.py --strict and python -m pytest -q with 39 tests. All 20 untracked originals matched their prior blobs and passed git check-ignore. Next verify the published main tree against the cleanup commit.

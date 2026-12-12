@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only, standard-library inspection of the local CounterCheck build kit."""
+"""Read-only, standard-library inspection of the local CounterCheck environment."""
 from __future__ import annotations
 
 import importlib.metadata
@@ -17,7 +17,7 @@ def main() -> int:
     print(f"Python: {platform.python_version()} ({sys.executable})")
     if sys.version_info[:2] != (3, 12):
         print("NOTE: Core application targets Python 3.12. This inspection can run separately.")
-    for command in ("codex", "git", "uv", "node", "npm"):
+    for command in ("git", "uv"):
         found = shutil.which(command)
         print(f"{command}: {found or 'not on PATH (install/use only if needed)'}")
     print("Core installed package metadata (does not prove import compatibility):")
@@ -31,7 +31,7 @@ def main() -> int:
     print(f"Real data directory exists: {(root / 'data/raw/obd').is_dir()}")
     print(f"Application CLI source exists: {(root / 'src/countercheck/cli.py').is_file()}")
     print("No installation, network request, benchmark, or application validation was performed.")
-    print("Next: read README.md, then launch Codex with MASTER_PROMPT.md.")
+    print("See README.md for setup, tests and launch commands.")
     return 0
 
 

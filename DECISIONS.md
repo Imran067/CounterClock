@@ -28,7 +28,7 @@ These are explicit engineering choices for the build kit. They do not rewrite th
 | D17 | Local Git commits after verified milestones, subject to actual permissions and identity. | Adds explicit checkpoints without remote pushes or unrelated staging. Blocked commits are recorded. |
 | D18 | Append-only implementation and experiment journals. | Preserves attempted approaches, failures, measured outcomes, and separate implementation/scientific conclusions. |
 | D19 | Bounded novelty investigation after baseline evidence. | At most two candidates; review prior work, preregister, evaluate a feasible candidate or record a concrete blocker. Originality or improvement is not guaranteed. |
-| D20 | Evidence-based offline demonstration record. | Test the application without cutting off normal Codex model connectivity; record exact conditions and pending manual rehearsal. |
+| D20 | Evidence-based offline demonstration record. | Test the application with application-only network restrictions; record exact conditions and pending manual rehearsal. |
 | D21 | Project work stays in the extracted root. | Avoids accidental nested projects or unrelated parent work. Behavioral scope does not change filesystem permissions. |
 
 ## Change log template

@@ -1,18 +1,18 @@
 # Offline application demonstration protocol
 
-**Current state: not run. CounterCheck has not been built yet.** This document specifies preparation, implementation, and evidence for the future application. It does not certify the delivered instruction kit as an offline application. Track actual results in [OFFLINE_READINESS.md](../OFFLINE_READINESS.md).
+See [the offline evidence ledger](../OFFLINE_READINESS.md) for the tested conditions and remaining checks.
 
 ## 1. Define the offline scope
 
 The intended demonstration is CounterCheck running on the user's computer with its Python environment, data, computations, browser interface, and exported reports available locally. Its synthetic simulator, estimators, fitted statistical models, sensitivity analysis, and report generation must not require an internet connection once preparation is complete.
 
-The ordinary Codex service still needs its network connection while helping build and test the project. This kit does not configure an offline coding model, a local LLM, or replacement Codex authentication. **Do not disconnect the entire device and expect Codex to continue working.** Test the application's network independence separately, or give the user written instructions for a manual disconnected rehearsal after the code and commands are ready.
+Apply network restrictions only to test processes. Preserve localhost access.
 
 CounterCheck does not need downloadable foundation-model weights for its planned statistical application. LightGBM and logistic regression fit local models from the supplied/generated observations. Install the selected Python dependencies during preparation. An explicitly added model or remote service would change this scope and require a new readiness review.
 
 ## 2. Prepare on the same machine while online
 
-Before attempting the offline rehearsal, Codex must complete these steps and record their actual outcomes:
+Before the offline rehearsal, prepare the following items and record their outcomes.
 
 1. Build the application and complete the relevant numerical and workflow gates. A fixture verifier is not a replacement for the implemented pipeline or dashboard.
 2. Resolve and record a genuine dependency lock, create the project's `.venv`, and install the runtime dependencies on the **same machine and operating system** used for the demo. Install LightGBM if that is the recorded backend; otherwise record the actual fallback. A copied virtual environment from another platform is not a verified installation.
@@ -42,13 +42,13 @@ The following commands are for **after the application has actually been impleme
 
 Open the local URL printed by Streamlit, normally `http://localhost:8501`. A browser connecting to a server on the same computer uses loopback networking; this can work without internet access. Preserve loopback traffic during an application-only network-denial test. Configure the demo server to bind to `127.0.0.1` unless a separately requested local-network demo needs another address.
 
-Codex should implement convenient `scripts/run_demo.sh` and `scripts/run_demo.ps1` wrappers around the appropriate local `.venv` Python command. Each wrapper should resolve the repository root from its own location, check that the interpreter and app file exist, start the app, and return an actionable error if preparation is incomplete. It must not invoke `uv sync`, `uv run`, `pip install`, a package update, an automatic data download, or an internet-requiring repair step. These wrapper files are **implementation targets**, not existing runnable features of this kit.
+The launchers `scripts/run_demo.sh` and `scripts/run_demo.ps1` use the installed project interpreter without synchronizing packages or downloading anything.
 
 The direct commands above remain the transparent fallback. Dependency managers are useful during online preparation; a launch through the already installed interpreter avoids an implicit resolve/sync during the offline demonstration.
 
 ## 4. Automated application-only test
 
-Prefer an isolation mechanism already supported by the development environment that can deny external network access to the application/test processes while preserving their loopback traffic and Codex's own connection. Apply it only within the test scope. **Do not change the operating system firewall, routes, DNS settings, Wi-Fi configuration, or other global networking without explicit user authorization.**
+Restrict external access for application processes while preserving loopback. Do not change global network settings.
 
 Implement a planned `scripts/offline_smoke.py` test driver once the application exists. It should:
 
@@ -76,7 +76,7 @@ The script must not pretend to create an isolation guarantee it does not have. A
 
 ## 5. Manual disconnected rehearsal
 
-Use this when a complete application-only test is unavailable or when the user wants to rehearse the actual presentation setup. First finish online preparation, save these instructions locally, and provide the user with the ready commands. Do not require further Codex responses while the device is disconnected.
+For a manual presentation-machine test, save these steps locally before disconnecting.
 
 The user can then:
 
@@ -86,7 +86,7 @@ The user can then:
 4. Check the estimator/diagnostic/sensitivity views supported by that run. Open a saved result separately and confirm it remains labeled with its original provenance.
 5. Export the report and data. Open the self-contained HTML locally, including after stopping the app, and inspect plots and styles.
 6. If local OBD data and any required BTS table were prepared, execute or open the declared real-data workflow. Otherwise confirm the app explains the missing data without attempting a download; keep the real-data readiness item unverified.
-7. Save screenshots or logs where useful, note the exact network condition and failures, and reconnect when ready to report the outcome to Codex.
+7. Save screenshots or logs, record the network condition and failures, and reconnect when ready.
 
 A user-reported successful manual rehearsal is evidence only for the named machine, code/data versions, commands, and flows. Record that it was observed by the user; do not describe it as a test the agent executed or personally observed.
 

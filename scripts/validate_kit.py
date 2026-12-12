@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate build-kit structure; never claim that the CounterCheck app is built."""
+"""Validate CounterCheck project files and numerical fixtures."""
 from __future__ import annotations
 
 import argparse
@@ -29,30 +29,31 @@ def read_json(path: Path) -> object:
 
 def check_structure() -> None:
     required = [
-        "README.md", "AGENTS.md", "MASTER_PROMPT.md", "PLANS.md", "PROJECT_STATUS.md",
-        "DECISIONS.md", "KIT_VALIDATION.md", "START_HERE.md", "IMPLEMENTATION_LOG.md",
-        "EXPERIMENT_LOG.md", "OFFLINE_READINESS.md", "pyproject.toml", ".python-version",
+        "README.md", "PLANS.md", "PROJECT_STATUS.md", "DECISIONS.md",
+        "IMPLEMENTATION_LOG.md", "EXPERIMENT_LOG.md", "OFFLINE_READINESS.md",
+        "pyproject.toml", ".python-version", "uv.lock",
         "docs/11_NOVELTY_PROTOCOL.md", "docs/12_OFFLINE_DEMO_PROTOCOL.md",
-        "docs/NOVELTY_AND_ABLATIONS.md", "prompts/08_NOVELTY.md", "prompts/09_OFFLINE_DEMO.md",
-        "sources/abstract.pdf", "sources/organizer_brief.pdf", "sources/manifest.json",
-        "sources/SOURCE_NOTES.md", "scripts/doctor.py", "scripts/verify_fixture_math.py",
+        "docs/NOVELTY_AND_ABLATIONS.md", "docs/FINAL_REPORT.md",
+        "scripts/doctor.py", "scripts/verify_fixture_math.py",
         "schemas/run-result.schema.json", "schemas/feedback-metadata.schema.json",
         "fixtures/hand_calculated_ope.json", "fixtures/simpson_expected.json",
         "fixtures/sensitivity_expected.json", "compat/requirements-obp.txt",
+        "app/streamlit_app.py", "src/countercheck/cli.py",
     ]
     for relative in required:
         path = ROOT / relative
         require(path.is_file() and path.stat().st_size > 0, f"Missing/empty: {relative}")
     require(len(list((ROOT / "docs").glob("[0-9][0-9]_*.md"))) >= 12,
             "Expected the twelve numbered specification documents")
-    require(len(list((ROOT / "prompts").glob("*.md"))) >= 12,
-            "Expected the twelve phase/recovery prompts")
     require(len(list((ROOT / "configs").glob("*.yaml"))) >= 10,
             "Expected at least the ten original scenario/study configurations")
-    print("PASS required files and specification/prompt/configuration counts")
+    print("PASS required files and specification/configuration counts")
 
 
 def check_sources() -> None:
+    if not (ROOT / "sources/manifest.json").exists():
+        print("SKIP private source PDFs absent from public checkout")
+        return
     manifest = read_json(ROOT / "sources/manifest.json")
     for record in manifest["files"]:
         path = ROOT / "sources" / record["file"]
@@ -64,9 +65,12 @@ def check_sources() -> None:
 
 def check_text_and_python() -> None:
     link_pattern = re.compile(r"\[[^\]\n]+\]\(([^)\n]+)\)")
-    for path in sorted(ROOT.rglob("*.md")):
-        if "artifacts" in path.relative_to(ROOT).parts or any(part.startswith(".venv") for part in path.parts):
-            continue
+    # Validate public documentation without traversing private notes or installed packages.
+    documents = [ROOT / name for name in ("README.md", "PLANS.md", "PROJECT_STATUS.md",
+        "DECISIONS.md", "IMPLEMENTATION_LOG.md", "EXPERIMENT_LOG.md", "OFFLINE_READINESS.md")]
+    for directory in ("docs", "data", "compat", "configs", "schemas", "artifacts"):
+        documents.extend((ROOT / directory).glob("*.md"))
+    for path in documents:
         content = path.read_text(encoding="utf-8")
         fences = re.findall(r"^\s*```", content, flags=re.MULTILINE)
         require(len(fences) % 2 == 0, f"Unbalanced code fences: {path.relative_to(ROOT)}")
@@ -79,16 +83,14 @@ def check_text_and_python() -> None:
             if parsed.scheme or not parsed.path:
                 continue
             resolved = (path.parent / unquote(parsed.path)).resolve()
+            if any(resolved.is_relative_to(ROOT / folder) for folder in ("artifacts", "sources")):
+                continue  # Links to generated evidence and locally supplied documents.
             require(resolved.exists(), f"Broken local link in {path.relative_to(ROOT)}: {target}")
     for path in sorted((ROOT / "scripts").glob("*.py")):
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     for path in sorted((ROOT / "src").rglob("*.py")):
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-    root_agent_bytes = (ROOT / "AGENTS.md").stat().st_size
-    for nested in [ROOT / "src/countercheck/AGENTS.md", ROOT / "app/AGENTS.md", ROOT / "tests/AGENTS.md"]:
-        require(root_agent_bytes + nested.stat().st_size < 32768,
-                "Bundled root and nested instructions exceed 32 KiB (global files are external)")
-    print("PASS local Markdown links, code fences, Python syntax, and bundled instruction size")
+    print("PASS public documentation links, code fences and Python syntax")
 
 
 def check_structured_files(strict: bool) -> None:
@@ -173,7 +175,7 @@ def main() -> int:
     except (ValueError, KeyError, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
         print(f"FAIL kit check: {exc}", file=sys.stderr)
         return 1
-    print("Build-kit checks completed. Application implementation and experiments remain separate.")
+    print("Project checks completed. Run pytest separately for application tests.")
     return 0
 
 

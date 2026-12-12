@@ -52,7 +52,7 @@ Follow `docs/11_NOVELTY_PROTOCOL.md`. Establish the abstract's submitted differe
 
 ## Stage 9: offline rehearsal and final delivery
 
-Follow `docs/12_OFFLINE_DEMO_PROTOCOL.md`. Prepare dependencies, local inputs, assets, direct-interpreter launchers, and verified saved artifacts. Test application-only offline behavior where the environment permits, while keeping normal Codex connectivity. Supply saved commands for a later manual device-disconnected rehearsal when needed. Do not change system firewall settings or claim an unobserved test passed.
+Follow `docs/12_OFFLINE_DEMO_PROTOCOL.md`. Prepare dependencies, local inputs, assets, direct-interpreter launchers, and verified saved artifacts. Test application-only offline behavior where the environment permits. Supply saved commands for a later manual device-disconnected rehearsal when needed. Do not change system firewall settings or claim an unobserved test passed.
 
 **Gate:** `OFFLINE_READINESS.md` records verified, partial, blocked, or not-run status with exact conditions and evidence. The synthetic pipeline, local dashboard, exports, and available real-data demonstrations have explicit individual statuses. Finalize the report and requirement matrix after this gate; retain incomplete scope visibly. Journals and local Git checkpoints or exact commit blockers complete the handoff.
 

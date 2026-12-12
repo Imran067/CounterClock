@@ -4,42 +4,7 @@
 
 All nine implementation stages exercised locally. Official MVP verified. The two official small-sample OBD runs withheld verdicts. The full data and exact deployed BTS history were not tested. Coverage under confounding failed, and the diagnostic ablation did not support superiority. Automated scoped offline checks passed. Full-device confirmation remains open.
 
-Run `scripts/run_demo.sh` in /home/imran/Documents/CounterClock and open http://127.0.0.1:8501. Start with [measured evidence and R01–R28](docs/FINAL_REPORT.md), [offline scope](OFFLINE_READINESS.md) and [presentation steps](docs/08_DEMO_RUNBOOK.md). The latest stage checkpoints below supersede the archived kit snapshot. See `git log --oneline -9` for the nine local commits.
-
-## Original kit state (historical, dated checkpoints follow below)
-
-- Application implementation: **not started**.
-- Delivered: specification, Codex prompts, environment scaffold, contracts, fixture inputs, source documents, and kit validation utilities.
-- Scientific/application results: **none yet**. Fixture expectations are analytically calculated examples, not experimental evidence.
-- Core dependency lock: **not yet resolved on the user's machine**.
-- Real OBD data: **not bundled**. The supplied PDFs are bundled; OBD itself is external.
-- Last completed task: prepare the final build kit with Git checkpoints, attempt/experiment journals, novelty work, and offline-readiness instructions.
-- Local application Git commits: **none created by this kit**; initialize/inspect and commit during local implementation.
-- Novelty investigation: **not started**.
-- Offline application readiness: **not_run**; no offline application test has been executed.
-- Next task: execute Stage 1 in `PLANS.md` and `prompts/01_FOUNDATION.md`.
-
-## Milestone tracker
-
-| Stage | State | Evidence |
-| --- | --- | --- |
-| 1. Environment and walking skeleton | Not started | - |
-| 2. Estimators and cross-fitting | Not started | - |
-| 3. Uncertainty and diagnostics | Not started | - |
-| 4. Real OBD adapter and evaluation | Not started | - |
-| 5. Binary confounding sensitivity | Not started | - |
-| 6. Dashboard and report polish | Not started | - |
-| 7. Baseline experiments and audit | Not started | - |
-| 8. Novelty and ablations | Not started | - |
-| 9. Offline rehearsal and final delivery | Not started | - |
-
-## Update this after every work session
-
-Record the timestamp and timezone, code revision if available, changed modules, exact commands actually run, their exit states and important results, remaining failures, blocked external dependencies, and the next concrete task. Append material attempts to IMPLEMENTATION_LOG.md and scientific studies to EXPERIMENT_LOG.md. Record local milestone commits or their exact blockers, novelty progress, and offline-readiness evidence. Avoid vague entries such as "tests pass" without identifying which suite and configuration.
-
-## Original kit blockers (historical)
-
-No attempted implementation blockers have been observed yet. Missing local OBD data is an expected prerequisite for real-data runs, not evidence of a failed download. Do not pre-fill test success or installation success here.
+Run `scripts/run_demo.sh` in /home/imran/Documents/CounterClock and open http://127.0.0.1:8501. Start with [measured evidence and R01–R28](docs/FINAL_REPORT.md), [offline scope](OFFLINE_READINESS.md) and [presentation steps](docs/08_DEMO_RUNBOOK.md). See `git log --oneline 72dc64e..b5fb801` for the nine local commits.
 
 ## Stage 1 • 2026-12-12T13:49:42+05:30 • previous revision 72dc64e
 
@@ -86,3 +51,8 @@ Verified the original parent and nine milestone commits with git rev-list --all 
 Prepared .gitignore, Python pin, documentation, project instructions, doctor and archived README material. Kept sources and references local. Corrected an extra trailing blank line detected by git diff --cached --check. .venv/bin/ruff check . and .venv/bin/python scripts/validate_kit.py --strict passed. The working tree and a temporary git checkout-index --all export each passed 39 tests with Python 3.12 and pytest -q. The staged export used the existing dependencies and its own src directory without local PDFs or generated data. The preparation commit follows the nine original milestones.
 
 The owner confirmed that the public Imran067/CounterClock repository is intended and authorized a normal push of main. Private documents and generated files remain local.
+
+## Public repository cleanup • 2026-12-12T14:27:26+05:30 • previous revision 0ee0c54
+
+Removed 20 internal setup files from the Git index while preserving identical local copies. Added ignore rules, archived the README appendix locally and updated public setup documentation and validation. The application, study configurations and earlier commits remain unchanged. The original public upload was verified against a fresh clone. Prior commits still contain the removed files.
+The local strict validator and Ruff passed. A temporary git checkout-index --all export passed python scripts/validate_kit.py --strict and python -m pytest -q with 39 tests. All 20 untracked originals matched their prior blobs and passed git check-ignore. Next verify the published main tree against the cleanup commit.
