@@ -42,5 +42,13 @@ def obd(config: OptionPath, output: OptionPath, overwrite: bool = False):
         raise typer.Exit(1)
 
 
+@app.command()
+def benchmark(config: OptionPath, output: OptionPath, overwrite: bool = False):
+    from .evaluation import study
+
+    if study(load(config), output, overwrite):
+        raise typer.Exit(1)
+
+
 if __name__ == "__main__":
     app()

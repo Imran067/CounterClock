@@ -1,0 +1,38 @@
+# CounterCheck • evidence report
+
+## Decision and estimand
+
+The synthetic demo meets the official MVP. A target that chooses A1 with probability .8 replaces the .2 reference on the **before** population (20% heavy). The unit is immediate reward per logged decision. The after sample is 80% heavy. The observed gap is +2.97 percentage points (pp) in the 20,000-row-per-period seed 2026 run. Before-population cross-fitted DR gives −0.914 pp with a paired 95% interval of [−1.266, −0.559] pp. Exact integration gives −0.72 pp policy, +4.32 pp composition and zero drift, in that order. This explains the reversal without identifying long-run effects. See [verdict card](../artifacts/simpson/verdict.html) and [record](../artifacts/simpson/run.json).
+
+## B01 • independent replications within each scenario
+
+[Study settings](../artifacts/coverage/study.json) freeze 0–99 per scenario, 500 draws per fit and DR as primary. All 700 completed. Shared seeds across scenarios allow comparisons but do not give 700 independent draws of a single parameter. RMSE and mean width are in pp. Counts refer to the paired DR effect, with 95% Wilson limits for coverage. Abstentions include inconclusive intervals and diagnostic refusals.
+
+| Scenario | RMSE | Width | Coverage / 100 (Wilson %) | Abstained |
+|---|---:|---:|---:|---:|
+| Simpson | .150 | .657 | 97 (91.5–99.0) | 0 |
+| Drift | .150 | .657 | 97 (91.5–99.0) | 0 |
+| Weak overlap | 1.516 | 3.901 | 92 (85.0–95.9) | 100 |
+| Action-only logistic | .234 | 1.063 | 99 (94.6–99.8) | 28 |
+| Rare clicks | .057 | .214 | 92 (85.0–95.9) | 76 |
+| Hidden confounding | 2.420 | .731 | 0 (0–3.7) | 100 |
+| Uniform replay | .119 | .463 | 96 (90.2–98.4) | 0 |
+
+- DR and SNIPW both beat naive uplift RMSE on Simpson, drift and uniform replay. Neither did for rare clicks (.0538 pp naive versus .0567 DR and .0579 SNIPW). The other three scenarios lack a matched naive baseline. Drift only affects after outcomes, so its before analysis repeats Simpson. Uniform deterministic replay target RMSE was .140 pp. Its stochastic reference precludes replay uplift.
+- DR met the empirical 90–100% criterion in six scenarios. Under injected confounding marginal logging probabilities cannot remove selection on hidden outcomes. DR bias was +2.412 pp. Replacing denominators with hidden-state probabilities **only in a separate evaluator diagnostic** reduced bias to +.007 pp. This information is unavailable in real use.
+- Under context-dependent selection DM bias fell from +3.214 to +.184 pp when logistic features included context and interaction. DR bias was +.012 versus +.013 pp. Poor overlap yielded mean target ESS 24.6 out of 20,000. Switch-DR with fixed threshold 10 covered only 8/100 there and 0/100 under misspecification. Removing the correction can introduce bias.
+- Fixed-nuisance percentiles condition on predictions and frozen policies. They miss training uncertainty, especially for DM (3/100 Simpson coverage). No finite-sample coverage claim follows. The separate truncated-IPW target lower bound failed 0/600 eligible trials, with cap 20 and delta .05. Conservatism can make a bound uninformative. No confounded or OBD guarantee.
+- At calibrated Λ all 700 empirical true-weight objectives and weights were contained. Population uplift was inside 100/100 confounded envelopes at Λ≈15.2773, beyond the demo grid. The other six scenarios had zero population matches at Λ=1, where each empirical envelope collapses to a noisy point. This measures sensitivity without sampling uncertainty. In the main demo, normalized harm first lost its sign between 1.5 and 2.
+
+[Per-seed table](../artifacts/coverage/runs.csv), [metrics](../artifacts/coverage/metrics.csv), [checks](../artifacts/coverage/checks.csv), [coverage plot](../artifacts/coverage/figures/coverage.png), [failures](../artifacts/coverage/failures.json). The method-level abstentions column repeats the primary DR decision count. Attempt files retain folds and seeds. Sum of successful replication timings was 126.2 s, resumed process peak RSS 457448 KiB. The summary elapsed time covers the resumed invocation only.
+
+## Real-data limitations
+
+Both directions ran on the [official sample](https://github.com/st-tech/zr-obp/tree/8cbd5fa4558b7ad2ba4781546d6604e4cc3e07c4/obd), campaign all, position 0 of three, 80 items, inclusive common window 2019-11-24 00:04:18.003510 to 2019-11-30 23:52:40.029821 UTC. Day-group fits are retrospective. Six-hour blocks approximate dependence without user identifiers. Target minus observed source uses paired rows. The opposite arm is a noisy comparator with separate sampling uncertainty.
+
+| Source → target | Rows / clicks | DR target | Observed opposite | DR effect (95% interval), pp | ESS |
+|---|---:|---:|---:|---:|---:|
+| [Random → frozen BTS](../artifacts/obd/random_to_bts/verdict.html) | 3321 / 13 | .162% | .327% | −.230 [−.371, −.086] | 642 |
+| [BTS → Random](../artifacts/obd/bts_to_random/verdict.html) | 3360 / 11 | .412% | .391% | +.085 [−.248, +.586] | 85 |
+
+**No reliable verdict in either direction.** Both fail the 20-click check. The BTS source also lacks verified full support. OBP 0.5.7 produced a stable Monte Carlo table across two draws (max difference .00171), yet the maximum logged discrepancy was .94635. A static prior cannot reproduce those varying probabilities. Intervals condition on the frozen policy. Exact historical BTS equivalence remains unresolved. The full corpus was outside this sample run. See each audit.json for early/late identities and provenance. Multi-action sensitivity is unsupported.
