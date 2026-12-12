@@ -22,3 +22,59 @@ For before-population target minus reference, compare the same fixed DR sign fro
 [Final results](../artifacts/ablation/final/summary.json) and [paired outcomes](../artifacts/ablation/final/pairs.json) cover 100/100 attempts, 18 seconds, peak process RSS 457448 KiB. Both rules made zero wrong claims per 100 and zero errors among their 67 and 47 decisions, respectively. Abstentions rose from 33 to 53. The paired prevented fraction was 0% (approximate Wilson 0–3.7%), and lost decisions were 20% (13.3–28.9%).
 
 Both rules retained 47/50 decisions on Simpson. The gate removed all 20 decisions on poor overlap (40% lost, Wilson 27.6–53.8%). Conditional error there is undefined for the gated rule. **The hypothesis failed.** The analytical and software checks worked. The pilot advantage did not recur. Both scenarios have negative effects, and the fixed equal mixture cannot represent deployment frequencies. Retain the predefined caution as a heuristic with an observed cost. No safety improvement, general superiority or research originality has been demonstrated.
+
+## C02 v1 • signed contrast shrinkage • follow-up registration
+
+Registered 2026-12-12T15:12:30+05:30 after C01 and F01. C01 was the only candidate in the original study. This user-requested follow-up uses the second candidate slot. This is a proposed adaptation and evaluation contribution. Originality has not been established.
+
+### Method and related work reviewed on 12 December 2026
+
+[Su et al., ICML 2020, pp. 4–5](https://proceedings.mlr.press/v119/su20a/su20a.pdf) derive optimistic and pessimistic shrinkage of single-policy weights and also discuss signed coefficients for combinatorial actions. [OBP source, SelfNormalizedDoublyRobust](https://zr-obp.readthedocs.io/en/latest/_modules/obp/ope/estimators.html#SelfNormalizedDoublyRobust) divides the residual correction by mean importance weight. See the earlier DR review. These are the closest approaches checked. This bounded review does not rule out equivalent contrasts.
+
+Let b be the difference of cross-fitted policy reward predictions, e the factual reward residual and d the target minus reference importance weight. DR averages b + d e. C02 changes only d to g(d) = n d / (n + d²), using n source rows. We apply the optimistic map once to the paired difference. The separate DRos comparator subtracts g(reference weight) from g(target weight). DRps clips each weight at √n and SNDR normalizes each by its sample mean. These are fixed settings, with no hyperparameter search or guarantee of optimal tuning. For OBD use factual prediction and coefficient 1 for the observed logger, so its unmodified score equals its reward. Keep the factual reference exact for all single-policy comparators. C02 estimates the contrast directly. Add the source mean for its implied target rate.
+
+The map minimizes (z − d)² + d² z²/n over scalar z by differentiation. This is a penalty choice, not an MSE theorem. It preserves sign, changes sign on policy reversal, vanishes at equality and caps the absolute coefficient at √n/2. For fixed bounded weights it approaches d. The expected change is E[(g(d) − d)e], which can introduce bias if predictions are wrong. Support, identification and correct logging remain necessary. No new interval or decision procedure is proposed.
+
+### Frozen design
+
+At base 3d7360c, scripts/contrast_study.py SHA-256 19b123376d2f53a112129d5a2e000a72a47e37f18962dc64266bdddfb321e022 and package plus lock hash 12166352968c92ce2e49669ce6a5e8abd09c8604c821c1242e6afd4b4a5c9d18. Input hashes in artifacts/c02/pilot/spec.json. Pilot 2 seeds per scenario (700+10j and next) completed 14/14 in 2.32 s with 231296 KiB peak. No tuning. Run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/contrast_study.py final on local CPU. Budget 10 minutes and 2 GiB expected. Stop at 900 attempts. Resume exact specifications only. Save each success or failure, no replacement. Any failure blocks a positive primary conclusion.
+
+Use j = 0…6 in order overlap, simpson, misspecified, rare_rewards, confounding, replay and drift, unchanged configs with seeds starting 10000+1000j. Use 300 seeds for overlap and 100 for each other case. Each seed generates 20,000 rows per period. Score immediate before-population target minus reference only, using the same three-fold predictions across methods. Reveal population truth only after estimates are fixed. Primary hypothesis requires at least 10% observed RMSE reduction versus DR on overlap AND upper endpoint below zero for the paired 95% percentile interval on C02 minus DR RMSE (10,000 resamples of whole seeds, RNG 81000+j). This does not certify a 10% lower confidence bound. Report bias, MAE, RMSE, failures and all comparator differences per scenario. Secondary comparisons are descriptive, without multiplicity adjustment. No decisions, abstention rates or per-run coverage claims. Keep DR primary in CounterCheck. Reusing all six previously inspected F01 score tables via the obd phase is exploratory only. Report equally weighted absolute gaps to the opposite arm, without promoting any winner.
+
+### C02 results • 900 completed, zero failed
+
+The registered poor-overlap comparison met both criteria. C02 reduced RMSE by **26.37%** relative to DR. The paired difference was −0.3505 pp with a 95% bootstrap interval of [−0.5303, −0.1753] pp. MAE moved from 0.8316 to 0.7325 pp. Signed bias moved from −0.1400 to +0.5884 pp. The lower squared error came with larger absolute bias. Switch-DR and DM each had slightly lower RMSE than C02. Their paired differences from C02 included zero.
+
+RMSE in percentage points, lower is better. SNDR is self-normalized DR. DRps caps large corrections and DRos shrinks them smoothly. C02 applies the smooth map to the signed weight difference.
+
+| Scenario | DM | IPW | SNIPW | DR | Switch-DR | SNDR | DRps | DRos | C02 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| confounding | 2.41438 | 2.41474 | 2.41294 | 2.41494 | 2.41494 | 2.41494 | 2.41494 | 2.41494 | 2.41494 |
+| drift | 0.17683 | 0.17827 | 0.17657 | 0.17629 | 0.17629 | 0.17629 | 0.17629 | 0.17629 | 0.17629 |
+| misspecified | 3.14169 | 0.20972 | 0.21199 | 0.24404 | 3.65403 | 0.21182 | 0.24404 | 0.24196 | 0.23740 |
+| overlap | 0.97365 | 1.28611 | 1.32553 | 1.32919 | 0.97360 | 1.37102 | 0.98747 | 0.99424 | 0.97866 |
+| rare_rewards | 0.05227 | 0.05240 | 0.05245 | 0.05230 | 0.05230 | 0.05230 | 0.05230 | 0.05230 | 0.05230 |
+| replay | 0.11467 | 0.11811 | 0.11772 | 0.11468 | 0.11468 | 0.11468 | 0.11468 | 0.11468 | 0.11468 |
+| simpson | 0.15778 | 0.16326 | 0.16325 | 0.15802 | 0.15802 | 0.15802 | 0.15802 | 0.15802 | 0.15802 |
+
+Compared with separate DRos on poor overlap, C02 reduced RMSE by 0.0156 pp (descriptive paired interval −0.0251 to −0.0055). The gain over DR was small under misspecification, where IPW was better. Five other settings showed negligible change at the displayed precision. Hidden selection still produced about 2.41 pp RMSE. Drift affects the later period only. Its before-period distribution is identical to Simpson, and independent seeds explain the numerical differences.
+
+### Exploratory full-release agreement
+
+Average absolute gaps to opposite-arm rates, with equal weight per comparison in pp.
+
+| Method | Gap |
+|---|---:|
+| c02 | 0.040483 |
+| dros | 0.040484 |
+| drps | 0.040619 |
+| sndr | 0.041252 |
+| dr | 0.041388 |
+| snipw | 0.041909 |
+| ipw | 0.042306 |
+| switch_dr | 0.054568 |
+| dm | 0.063065 |
+
+The apparent separation between C02 and DRos is about one millionth of a percentage point. In men’s BTS → Random, C02 widened the gap from DR’s 0.01595 to 0.02879 pp. No superiority follows from these descriptive comparisons. All six original decisions remain withheld. No independent deployment study, per-run uncertainty validation for C02 or universal safety claim is implied.
+
+[Reproduction commands](../README.md#compare-nine-estimators) generate artifacts/c02. The final folder contains a specification, individual attempts, summary and resources. The report script recomputes RMSE, MAE and bias before exporting metrics.csv and CounterCheck-C02.pdf. The OBD folder contains all 54 method-by-direction records. The raw data and generated results stay local.

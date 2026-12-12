@@ -48,3 +48,7 @@ See the [uv installation guide](https://docs.astral.sh/uv/getting-started/instal
 ## Implementation evidence • 12 December 2026
 
 The [sample source revision](https://github.com/st-tech/zr-obp/tree/8cbd5fa4558b7ad2ba4781546d6604e4cc3e07c4/obd) is pinned in compat/fetch_sample.py. Local hashes, ZOZO attribution and CC BY 4.0 reference are in data/raw/obd/source.json and both OBD audit records. No external CSVs, priors or package code staged. OBP 0.5.7 in the separate Python 3.10 environment passed fixture parity. The exported prior hash is in data/processed/bts_all_policy.json. See [C01 primary sources and scope](NOVELTY_AND_ABLATIONS.md), [measured evidence](FINAL_REPORT.md) and the root implementation log for the tests that supersede the kit's planning state.
+
+## C02 method sources • 12 December 2026
+
+Read [Su et al., ICML 2020, pages 4–5](https://proceedings.mlr.press/v119/su20a/su20a.pdf) for DRos and DRps and [OBP SelfNormalizedDoublyRobust implementation](https://zr-obp.readthedocs.io/en/latest/_modules/obp/ope/estimators.html#SelfNormalizedDoublyRobust) for the normalized correction. CounterCheck implements the equations locally. See [C02](NOVELTY_AND_ABLATIONS.md) for the signed adaptation, fixed parameters and limits of the prior-work search.

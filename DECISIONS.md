@@ -38,3 +38,5 @@ D22 2026-12-12T13:49:42+05:30 • jsonschema moved from dev to runtime to enforc
 D23 2026-12-12T13:53:21+05:30 • Exact row bootstrap via multinomial counts on identical score vectors. Block draws weight block totals by sampled sizes. Refit groups duplicates. Tests cover paired ratios, fallback and refits.
 
 D24 • 2026-12-12T15:00:00+05:30 • User requested full OBD after the initial sample. Add explicit all_eligible_indexed selection paired with a null row limit. Keep capped selection and the sample dashboard default unchanged. Validate the entire archive, use separate campaign windows and position 0, preserve original row offsets and verify hashes. Cache identical held-out features within a fold and encode training categories in batches. No change to targets, thresholds, DR, folds or uncertainty.
+
+D25 • 2026-12-12T15:15:45+05:30 • C02 uses signed optimistic shrinkage for research point estimates only. Keep the application’s primary DR, intervals, diagnostic gate and existing comparisons unchanged. Absolute bias increased on poor overlap. Primary evidence covers one scenario and one comparator.

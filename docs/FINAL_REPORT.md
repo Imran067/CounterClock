@@ -47,6 +47,10 @@ Both directions ran on the [official sample](https://github.com/st-tech/zr-obp/t
 
 [The offline trial](../OFFLINE_READINESS.md) passed under application-only TCP denial and separate Chrome page restrictions. Device-wide disconnection remains unverified. The native CPU implementation and isolated legacy export follow D03–04. The official sample supports both workflows, but sparse rewards and imperfect BTS reconstruction prevent a conclusive real-data validation. The abstract's universal performance hopes were not reproduced. Do not generalize to full slates, hidden bias in OBD, new populations or other time windows.
 
+### C02 follow-up
+
+The [registered signed contrast study](NOVELTY_AND_ABLATIONS.md) completed 900 fresh simulations. In 300 poor-overlap runs the candidate reduced RMSE by 26.37% versus DR, with higher absolute bias. DM and Switch-DR had slightly lower RMSE than the candidate. In the exploratory full OBD comparison, C02 and DRos were effectively tied. Keep DR primary. The limited benefit does not establish originality or broad superiority.
+
 ## Requirement evidence
 
 The commands and revisions for these checks are in [the implementation journal](../IMPLEMENTATION_LOG.md). The studies and qualifications are in [the experiment journal](../EXPERIMENT_LOG.md). Unless stated otherwise synthetic evidence uses configs/simpson.yaml and real evidence uses configs/obd.yaml. [Local hashes and sizes](../artifacts/evidence-manifest.json) index the saved evidence.

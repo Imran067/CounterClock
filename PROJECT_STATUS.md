@@ -59,3 +59,6 @@ The local strict validator and Ruff passed. A temporary git checkout-index --all
 
 ## Full OBD study F01 • 2026-12-12T15:00:00+05:30 • base 26d2898
 Completed all six full-release directions and two sample replications. See docs/FULL_OBD.md for exact commands and numeric results, including the paper/archive row discrepancy. Verified with .venv/bin/python scripts/compare_full_obd.py, .venv/bin/python -m pytest -q --tb=short (45 passed) and .venv/bin/ruff check . (passed). Start scripts/run_demo.sh and choose Real-data evaluation then Saved dataset and campaign. Original sample unchanged. All full-data verdicts withheld. Further identification requires better historical BTS policy and support evidence. No full-data device-disconnected rehearsal claimed.
+
+## C02 • 2026-12-12T15:15:45+05:30 • base 3d7360c
+Nine-method study completed 900/900 simulations and six exploratory full-OBD comparisons. README lists scripts/contrast_study.py and scripts/contrast_report.py commands. 54 tests passed with .venv/bin/python -m pytest -q --tb=short. Read artifacts/c02/CounterCheck-C02.pdf and docs/NOVELTY_AND_ABLATIONS.md. Poor-overlap RMSE improved versus DR with increased bias and no clear benefit over DM or Switch-DR. C02 remains experimental. Before any use in decisions, independently assess uncertainty and broader generalization.

@@ -48,3 +48,17 @@ uv pip install --python .venv-obp/bin/python -r compat/obp-linux-py310.txt
 ```
 
 See [offline readiness](OFFLINE_READINESS.md), [demo runbook](docs/08_DEMO_RUNBOOK.md) and [project status](PROJECT_STATUS.md). The two real-data analyses both withheld a verdict.
+
+## Compare nine estimators
+
+The [C02 study](docs/NOVELTY_AND_ABLATIONS.md) tests shrinking a signed policy difference under poor overlap. DR remains the application default. The pilot and 900-run synthetic study work independently of real data. Only the last two commands require all six [full-release runs](docs/FULL_OBD.md).
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python scripts/contrast_study.py pilot
+.venv/bin/python scripts/contrast_study.py final
+.venv/bin/python scripts/contrast_study.py obd
+.venv/bin/python scripts/contrast_report.py
+```
+
+Matching synthetic reruns resume saved attempts. Results are in `artifacts/c02/final/summary.json`, `artifacts/c02/metrics.csv`, `artifacts/c02/obd/comparison.csv` and `artifacts/c02/CounterCheck-C02.pdf`.
