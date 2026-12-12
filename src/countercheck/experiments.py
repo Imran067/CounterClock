@@ -150,8 +150,21 @@ def evaluate(c: Config, source: Path, out: Path, overwrite: bool = False) -> dic
     table.to_parquet(out / "scores.parquet", index=False)
     save(out / "fold_manifest.json", folds)
     sensitivity = unavailable("not_run", "Sensitivity disabled")
+    if c.sensitivity.enabled:
+        from .sensitivity import analyze, calibrate, path
+
+        rows = path(df, t, r, c.sensitivity.lambda_grid)
+        sensitivity = analyze(rows)
+        save(out / "sensitivity_values.json", rows)
     # Only the evaluator may read these files.
     truth = read(checked("oracle/expected_values.json"))
+    if c.sensitivity.enabled:
+        hidden = pd.read_parquet(checked("oracle/latent_diagnostics.parquet"))
+        if not hidden.row_id.equals(df.row_id):
+            raise ValueError("Unaligned hidden rows")
+        save(
+            out / "calibration.json", calibrate(df, t, r, hidden.true_pscore, truth["lambda_true"])
+        )
     after = pd.read_parquet(checked("observed_after.parquet"))
     matched = truth["decomposition"] is not None
     naive = dict(
