@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "fixture_id": "ope_four_rows_v1",
+  "provenance": {
+    "role": "analytical_fixture_not_experiment",
+    "created_on": "2026-12-12",
+    "construction": "Hand-specified inputs; exact rational arithmetic independently recomputes all expectations. No sampled or measured application output.",
+    "oracle_warning": "Expected estimator values describe calculations on these fixed rows. They are not causal population truth, empirical study results, or fitted-model performance."
+  },
+  "description": "Nontrivial context-varying target/reference policies and deliberately imperfect prediction inputs; no oracle reward function is supplied.",
+  "settings": {
+    "n_actions": 2,
+    "switch_tau": 1,
+    "reference_kind": "fixed_policy",
+    "q_hat_role": "given_out_of_fold_prediction_inputs_not_actually_fitted",
+    "reward_unit": "probability"
+  },
+  "rows": [
+    {
+      "row_id": "analytic-0",
+      "action": 0,
+      "reward": 0,
+      "behavior_probability": [
+        0.8,
+        0.2
+      ],
+      "observed_propensity": 0.8,
+      "target_probability": [
+        0.3,
+        0.7
+      ],
+      "reference_probability": [
+        0.7,
+        0.3
+      ],
+      "q_hat": [
+        0.1,
+        0.7
+      ]
+    },
+    {
+      "row_id": "analytic-1",
+      "action": 1,
+      "reward": 1,
+      "behavior_probability": [
+        0.6,
+        0.4
+      ],
+      "observed_propensity": 0.4,
+      "target_probability": [
+        0.4,
+        0.6
+      ],
+      "reference_probability": [
+        0.6,
+        0.4
+      ],
+      "q_hat": [
+        0.2,
+        0.8
+      ]
+    },
+    {
+      "row_id": "analytic-2",
+      "action": 0,
+      "reward": 1,
+      "behavior_probability": [
+        0.5,
+        0.5
+      ],
+      "observed_propensity": 0.5,
+      "target_probability": [
+        0.2,
+        0.8
+      ],
+      "reference_probability": [
+        0.5,
+        0.5
+      ],
+      "q_hat": [
+        0.6,
+        0.3
+      ]
+    },
+    {
+      "row_id": "analytic-3",
+      "action": 1,
+      "reward": 0,
+      "behavior_probability": [
+        0.75,
+        0.25
+      ],
+      "observed_propensity": 0.25,
+      "target_probability": [
+        0.6,
+        0.4
+      ],
+      "reference_probability": [
+        0.8,
+        0.2
+      ],
+      "q_hat": [
+        0.4,
+        0.9
+      ]
+    }
+  ],
+  "expected": {
+    "target": {
+      "dm": {
+        "value": 0.51,
+        "exact": "51/100"
+      },
+      "ipw": {
+        "value": 0.475,
+        "exact": "19/40"
+      },
+      "snipw": {
+        "value": 0.49032258064516127,
+        "exact": "76/155"
+      },
+      "dr": {
+        "value": 0.255625,
+        "exact": "409/1600"
+      },
+      "switch_dr": {
+        "value": 0.540625,
+        "exact": "173/320"
+      }
+    },
+    "reference": {
+      "dm": {
+        "value": 0.4175,
+        "exact": "167/400"
+      },
+      "ipw": {
+        "value": 0.5,
+        "exact": "1/2"
+      },
+      "snipw": {
+        "value": 0.54421768707483,
+        "exact": "80/147"
+      },
+      "dr": {
+        "value": 0.365625,
+        "exact": "117/320"
+      },
+      "switch_dr": {
+        "value": 0.365625,
+        "exact": "117/320"
+      }
+    },
+    "uplift": {
+      "dm": {
+        "value": 0.0925,
+        "exact": "37/400"
+      },
+      "ipw": {
+        "value": -0.025,
+        "exact": "-1/40"
+      },
+      "snipw": {
+        "value": -0.05389510642966864,
+        "exact": "-1228/22785"
+      },
+      "dr": {
+        "value": -0.11,
+        "exact": "-11/100"
+      },
+      "switch_dr": {
+        "value": 0.175,
+        "exact": "7/40"
+      }
+    },
+    "observed_logger_reference": {
+      "value": 0.5,
+      "exact": "1/2"
+    },
+    "observed_logger_uplift": {
+      "dm": {
+        "value": 0.01,
+        "exact": "1/100"
+      },
+      "ipw": {
+        "value": -0.025,
+        "exact": "-1/40"
+      },
+      "snipw": {
+        "value": -0.00967741935483871,
+        "exact": "-3/310"
+      },
+      "dr": {
+        "value": -0.244375,
+        "exact": "-391/1600"
+      },
+      "switch_dr": {
+        "value": 0.040625,
+        "exact": "13/320"
+      }
+    },
+    "target_diagnostics": {
+      "weight_sum": {
+        "value": 3.875,
+        "exact": "31/8"
+      },
+      "max_weight": {
+        "value": 1.6,
+        "exact": "8/5"
+      },
+      "ess": {
+        "value": 2.938119114589703,
+        "exact": "24025/8177"
+      }
+    },
+    "reference_diagnostics": {
+      "weight_sum": {
+        "value": 3.675,
+        "exact": "147/40"
+      },
+      "max_weight": {
+        "value": 1.0,
+        "exact": "1"
+      },
+      "ess": {
+        "value": 3.9656817764727474,
+        "exact": "21609/5449"
+      }
+    },
+    "target_weights": [
+      {
+        "value": 0.375,
+        "exact": "3/8"
+      },
+      {
+        "value": 1.5,
+        "exact": "3/2"
+      },
+      {
+        "value": 0.4,
+        "exact": "2/5"
+      },
+      {
+        "value": 1.6,
+        "exact": "8/5"
+      }
+    ],
+    "reference_weights": [
+      {
+        "value": 0.875,
+        "exact": "7/8"
+      },
+      {
+        "value": 1.0,
+        "exact": "1"
+      },
+      {
+        "value": 1.0,
+        "exact": "1"
+      },
+      {
+        "value": 0.8,
+        "exact": "4/5"
+      }
+    ],
+    "target_dr_scores": [
+      {
+        "value": 0.4825,
+        "exact": "193/400"
+      },
+      {
+        "value": 0.86,
+        "exact": "43/50"
+      },
+      {
+        "value": 0.52,
+        "exact": "13/25"
+      },
+      {
+        "value": -0.84,
+        "exact": "-21/25"
+      }
+    ],
+    "reference_dr_scores": [
+      {
+        "value": 0.1925,
+        "exact": "77/400"
+      },
+      {
+        "value": 0.64,
+        "exact": "16/25"
+      },
+      {
+        "value": 0.85,
+        "exact": "17/20"
+      },
+      {
+        "value": -0.22,
+        "exact": "-11/50"
+      }
+    ],
+    "paired_dr_uplift_scores": [
+      {
+        "value": 0.29,
+        "exact": "29/100"
+      },
+      {
+        "value": 0.22,
+        "exact": "11/50"
+      },
+      {
+        "value": -0.33,
+        "exact": "-33/100"
+      },
+      {
+        "value": -0.62,
+        "exact": "-31/50"
+      }
+    ]
+  },
+  "excluded_methods": {
+    "replay": "The logger is nonuniform and target is stochastic; a matching-average replay estimator is unsupported."
+  }
+}

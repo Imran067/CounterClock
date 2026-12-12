@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "fixture_id": "simpson_population_v1",
+  "provenance": {
+    "role": "analytical_fixture_not_experiment",
+    "created_on": "2026-12-12",
+    "construction": "Hand-specified inputs; exact rational arithmetic independently recomputes all expectations. No sampled or measured application output.",
+    "oracle_warning": "These are exact population expectations from a finite specified probability model, not outcomes of a generated experiment."
+  },
+  "description": "Exact finite-population integration; composition changes, reward environment stays fixed.",
+  "segments": [
+    "light",
+    "heavy"
+  ],
+  "actions": [
+    "A0",
+    "A1"
+  ],
+  "before_population": [
+    0.8,
+    0.2
+  ],
+  "after_population": [
+    0.2,
+    0.8
+  ],
+  "expected_reward_by_segment_action": [
+    [
+      0.02,
+      0.01
+    ],
+    [
+      0.1,
+      0.08
+    ]
+  ],
+  "reference_policy": [
+    0.8,
+    0.2
+  ],
+  "target_policy": [
+    0.2,
+    0.8
+  ],
+  "before_logger_equals_reference": true,
+  "decomposition_order": [
+    "policy",
+    "composition",
+    "reward_drift"
+  ],
+  "expected": {
+    "before_reference_value": {
+      "value": 0.0336,
+      "exact": "21/625"
+    },
+    "before_target_value": {
+      "value": 0.0264,
+      "exact": "33/1250"
+    },
+    "after_target_value": {
+      "value": 0.0696,
+      "exact": "87/1250"
+    },
+    "policy_uplift_at_before_population": {
+      "value": -0.0072,
+      "exact": "-9/1250"
+    },
+    "naive_gap": {
+      "value": 0.036,
+      "exact": "9/250"
+    },
+    "composition_contribution": {
+      "value": 0.0432,
+      "exact": "27/625"
+    },
+    "reward_drift_contribution": {
+      "value": 0.0,
+      "exact": "0"
+    },
+    "uplift_percentage_points": {
+      "value": -0.72,
+      "exact": "-18/25"
+    },
+    "naive_gap_percentage_points": {
+      "value": 3.6,
+      "exact": "18/5"
+    }
+  }
+}

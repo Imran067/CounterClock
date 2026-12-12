@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "fixture_id": "binary_box_msm_v1",
+  "provenance": {
+    "role": "analytical_fixture_not_experiment",
+    "created_on": "2026-12-12",
+    "construction": "Hand-specified inputs; exact rational arithmetic independently recomputes all expectations. No sampled or measured application output.",
+    "oracle_warning": "Expected estimator values describe calculations on these fixed rows. They are not causal population truth, empirical study results, or fitted-model performance."
+  },
+  "description": "Exact exhaustive box-corner values, independent of the planned sort-and-scan implementation. Globally normalized inverse propensity objective, with a common weight vector for uplift.",
+  "action": [
+    0,
+    1,
+    0,
+    1
+  ],
+  "reward": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "nominal_observed_propensity": [
+    0.8,
+    0.2,
+    0.8,
+    0.2
+  ],
+  "target_action_one_probability": 0.8,
+  "reference_action_one_probability": 0.2,
+  "normalization": "sum(W_i*c_i)/sum(W_i), with c_target=2*pi_target(A_i)*R_i and c_uplift=2*(pi_target1-pi_reference1)*(2*A_i-1)*R_i",
+  "grid": [
+    {
+      "lambda": 1,
+      "expected": {
+        "target_value": {
+          "lower": {
+            "value": 0.68,
+            "exact": "17/25"
+          },
+          "upper": {
+            "value": 0.68,
+            "exact": "17/25"
+          }
+        },
+        "reference_value": {
+          "lower": {
+            "value": 0.32,
+            "exact": "8/25"
+          },
+          "upper": {
+            "value": 0.32,
+            "exact": "8/25"
+          }
+        },
+        "shared_weight_uplift": {
+          "lower": {
+            "value": 0.36,
+            "exact": "9/25"
+          },
+          "upper": {
+            "value": 0.36,
+            "exact": "9/25"
+          }
+        }
+      }
+    },
+    {
+      "lambda": 2,
+      "expected": {
+        "target_value": {
+          "lower": {
+            "value": 0.358974358974359,
+            "exact": "14/39"
+          },
+          "upper": {
+            "value": 1.0421052631578946,
+            "exact": "99/95"
+          }
+        },
+        "reference_value": {
+          "lower": {
+            "value": 0.20512820512820512,
+            "exact": "8/39"
+          },
+          "upper": {
+            "value": 0.41739130434782606,
+            "exact": "48/115"
+          }
+        },
+        "shared_weight_uplift": {
+          "lower": {
+            "value": 0.12,
+            "exact": "3/25"
+          },
+          "upper": {
+            "value": 0.6631578947368421,
+            "exact": "63/95"
+          }
+        }
+      }
+    },
+    {
+      "lambda": 4,
+      "expected": {
+        "target_value": {
+          "lower": {
+            "value": 0.1643059490084986,
+            "exact": "58/353"
+          },
+          "upper": {
+            "value": 1.3076923076923077,
+            "exact": "17/13"
+          }
+        },
+        "reference_value": {
+          "lower": {
+            "value": 0.11331444759206799,
+            "exact": "40/353"
+          },
+          "upper": {
+            "value": 0.5663716814159292,
+            "exact": "64/113"
+          }
+        },
+        "shared_weight_uplift": {
+          "lower": {
+            "value": 0.0,
+            "exact": "0"
+          },
+          "upper": {
+            "value": 0.9053254437869822,
+            "exact": "153/169"
+          }
+        }
+      }
+    }
+  ],
+  "expected": {
+    "nominal_target_snipw": {
+      "value": 0.5,
+      "exact": "1/2"
+    },
+    "nominal_reference_snipw": {
+      "value": 0.5,
+      "exact": "1/2"
+    },
+    "nominal_snipw_uplift": {
+      "value": 0.0,
+      "exact": "0"
+    },
+    "improvement_tipping_point": {
+      "value": 4.0,
+      "exact": "4"
+    }
+  },
+  "calibration_case": {
+    "x_states": [
+      0,
+      1
+    ],
+    "u_probability": [
+      0.5,
+      0.5
+    ],
+    "true_action_one_probability_by_x_u": [
+      [
+        0.1,
+        0.4
+      ],
+      [
+        0.2,
+        0.6
+      ]
+    ],
+    "nominal_action_one_probability_by_x": [
+      0.25,
+      0.4
+    ],
+    "expected_lambda_true": {
+      "value": 3.0,
+      "exact": "3"
+    },
+    "description": "The maximum absolute odds distortion is evaluated over all four positive-probability (x,u) states, for both observed actions as a containment check."
+  }
+}

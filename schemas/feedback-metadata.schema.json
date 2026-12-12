@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:countercheck:feedback-metadata:1.0",
+  "title": "CounterCheck observed feedback metadata",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "kind": {
+      "enum": [
+        "synthetic",
+        "obd"
+      ]
+    },
+    "n_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "n_actions": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "context_columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "action_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "source_id"
+        ]
+      }
+    },
+    "position_map": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "pscore_source": {
+      "enum": [
+        "known_logged",
+        "nominal_observed",
+        "estimated",
+        "oracle_diagnostic"
+      ]
+    },
+    "source_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ]
+      }
+    },
+    "cohort": {
+      "type": "object",
+      "properties": {
+        "population": {
+          "type": "string"
+        },
+        "time_start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_end": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_semantics": {
+          "type": "string"
+        },
+        "position": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "campaign": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "population",
+        "time_start",
+        "time_end",
+        "time_semantics",
+        "position",
+        "campaign"
+      ]
+    },
+    "support_assessment": {
+      "enum": [
+        "verified",
+        "partial",
+        "unknown",
+        "violated"
+      ]
+    },
+    "support_reason": {
+      "type": "string"
+    },
+    "transform_history": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "n_rows",
+    "n_actions",
+    "context_columns",
+    "action_map",
+    "position_map",
+    "pscore_source",
+    "source_files",
+    "cohort",
+    "support_assessment",
+    "support_reason",
+    "transform_history",
+    "notes"
+  ]
+}

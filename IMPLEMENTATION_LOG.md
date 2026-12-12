@@ -1,0 +1,50 @@
+# Implementation attempt journal
+
+## Initial state
+
+No application implementation attempts have run yet. This final kit contains instructions, contracts, templates, and analytical fixtures. The kit's own validation is recorded in `KIT_VALIDATION.md` and is not application validation.
+
+Use this file as an append-only record of material implementation attempts, including approaches that failed, were reverted, or were abandoned. Keep the latest project snapshot in `PROJECT_STATUS.md` and decisions in `DECISIONS.md`. Write concise factual explanations; do not paste private credentials or an exhaustive internal reasoning transcript.
+
+## Entry template
+
+Copy this template for each substantial attempt and replace the fields with observed facts. Do not count the template as a completed entry.
+
+```text
+Attempt ID:
+Timestamp and timezone:
+Stage / requirement IDs:
+Code revision before attempt:
+Goal:
+Approach and reason for trying it:
+Files changed:
+Commands and checks actually run:
+Observed output / relevant error:
+Implementation status: passed | failed | partial | blocked
+Research claim status: supported | not_supported | inconclusive | not_applicable
+Evidence and artifact paths:
+What worked:
+What did not work / limitations:
+Conclusion and decision:
+Next action:
+Related experiment IDs:
+Resulting commit (fill at next checkpoint if available):
+```
+
+## Recording rules
+
+- Separate successful execution from evidence that an algorithm improves a metric.
+- Record the actual command and relevant exit/error state. Never replace an unsuccessful attempt with a success-only story.
+- Preserve earlier entries; append corrections that identify which earlier statement changed.
+- Link experiments and artifacts instead of pasting huge outputs. Record where complete logs are kept when needed.
+- Record an unavailable test as unavailable. A review of code is not equivalent to executing it.
+- Record a new commit's hash in the next normal journal checkpoint. Do not repeatedly commit the journal just to include its own current hash.
+
+## Attempts
+
+No entries yet. Start when local Codex performs the first implementation task.
+
+## Stage 1 • 2026-12-12T13:49:42+05:30 • previous revision 72dc64e
+
+Root /home/imran/Documents/CounterClock on existing main. Preserved README edits. Sandbox failed "bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted". Approved shell in first session, then fresh commands under automatic review. uv run --no-project --python 3.12 python scripts/doctor.py and same prefix scripts/validate_kit.py --verify-release succeeded. uv sync --all-groups replaced .venv, uv sync --python 3.12 --extra dev --extra lightgbm installed extras. Promoted jsonschema, added Typer entry and repeated uv sync --extra dev --extra lightgbm. After interruption no uv or pip active, .venv/bin/python scripts/validate_kit.py --strict passed. First lint found inline statements and Option defaults, fixed with formatting and Annotated.
+pytest -q tests/test_simulator.py passed 2. countercheck simulate --config configs/smoke.yaml --output artifacts/slice then countercheck evaluate --input artifacts/slice --config configs/smoke.yaml --output artifacts/slice/evaluation then countercheck report --input artifacts/slice/evaluation succeeded. Separate oracle and IPW slice operational. Next cross-fitting and fixture parity.
