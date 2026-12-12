@@ -36,3 +36,28 @@ Both directions ran on the [official sample](https://github.com/st-tech/zr-obp/t
 | [BTS → Random](../artifacts/obd/bts_to_random/verdict.html) | 3360 / 11 | .412% | .391% | +.085 [−.248, +.586] | 85 |
 
 **No reliable verdict in either direction.** Both fail the 20-click check. The BTS source also lacks verified full support. OBP 0.5.7 produced a stable Monte Carlo table across two draws (max difference .00171), yet the maximum logged discrepancy was .94635. A static prior cannot reproduce those varying probabilities. Intervals condition on the frozen policy. Exact historical BTS equivalence remains unresolved. The full corpus was outside this sample run. See each audit.json for early/late identities and provenance. Multi-action sensitivity is unsupported.
+
+## Contribution, readiness and remaining scope
+
+[The C01 study](NOVELTY_AND_ABLATIONS.md) tested the same paired DR interval with and without the diagnostic gate on 100 new seeds. Neither rule made any wrong claims. The gate dropped decisions from 67 to 47, including every weak-overlap decision. Its proposed benefit failed the registered criterion. The contribution is the auditable integration and evaluation. No new estimator or general safety improvement is established.
+
+[The offline trial](../OFFLINE_READINESS.md) passed under application-only TCP denial and separate Chrome page restrictions. Device-wide disconnection remains unverified. The native CPU implementation and isolated legacy export follow D03–04. The official sample supports both workflows, but sparse rewards and imperfect BTS reconstruction prevent a conclusive real-data validation. The abstract's universal performance hopes were not reproduced. Do not generalize to full slates, hidden bias in OBD, new populations or other time windows.
+
+## Requirement evidence
+
+The commands and revisions for these checks are in [the implementation journal](../IMPLEMENTATION_LOG.md). The studies and qualifications are in [the experiment journal](../EXPERIMENT_LOG.md). Unless stated otherwise synthetic evidence uses configs/simpson.yaml and real evidence uses configs/obd.yaml. [Local hashes and sizes](../artifacts/evidence-manifest.json) index the saved evidence.
+
+| IDs | Status | Evidence and limits |
+|---|---|---|
+| R01, R05, R17 | Verified | Demo above and tests/test_simulator.py, ordered expectations and separate noisy observations. |
+| R02, R23, R28 | Verified on this Ubuntu machine | Stage 7 clean-env, CLI parity and project-local outputs. |
+| R03, R04, R07, R13 | Verified | tests/test_math.py, tests/test_pipeline.py, compat/parity.py, fold manifests. Logistic includes interaction. Switch bias remains visible. |
+| R06, R18 | Verified | B01 seven scenarios, paired full-feature control and restricted target-only replay. |
+| R08, R12, R14 | Verified within assumptions | tests/test_inference.py, paired rows or blocks, separate bounded target value. No OBD guarantee. |
+| R09, R10, R11 | Verified on sample only | tests/test_obd.py, tests/test_missing.py and both audit records above. To assess exact historical BTS correspondence obtain time-indexed deployed policy probabilities. |
+| R15, R16, R20 | Verified for binary synthetic | tests/test_sensitivity.py and checks.csv. A multi-action extension would need a new derivation. |
+| R19 | Verified evaluation, mixed scientific result | B01, 100 seeds per scenario. Confounded coverage failed and rare-click accuracy missed. |
+| R21, R22 | Verified | tests/test_ui.py, offline screenshots and saved HTML including appended methods. |
+| R24, R25 | Verified locally | Git log and both root journals. No push. Original README material remains unstaged. |
+| R26 | Verified study, hypothesis rejected | C01 pairs and thresholds in novelty report. |
+| R27 | Verified for scoped checks, broader rehearsal pending | Follow manual steps in OFFLINE_READINESS.md to assess physical disconnection. |

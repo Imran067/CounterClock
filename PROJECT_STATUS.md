@@ -1,5 +1,11 @@
 # Project status and session handoff
 
+## Current handoff • 12 December 2026, Asia/Kolkata
+
+All nine implementation stages exercised locally. Official MVP verified. The two official small-sample OBD runs withheld verdicts. The full data and exact deployed BTS history were not tested. Coverage under confounding failed, and the diagnostic ablation did not support superiority. Automated scoped offline checks passed. Full-device confirmation remains open.
+
+Run `scripts/run_demo.sh` in /home/imran/Documents/CounterClock and open http://127.0.0.1:8501. Start with [measured evidence and R01–R28](docs/FINAL_REPORT.md), [offline scope](OFFLINE_READINESS.md) and [presentation steps](docs/08_DEMO_RUNBOOK.md). The latest stage checkpoints below supersede the archived kit snapshot. See `git log --oneline -9` for the nine local commits.
+
 ## Original kit state (historical, dated checkpoints follow below)
 
 - Application implementation: **not started**.
@@ -31,7 +37,7 @@
 
 Record the timestamp and timezone, code revision if available, changed modules, exact commands actually run, their exit states and important results, remaining failures, blocked external dependencies, and the next concrete task. Append material attempts to IMPLEMENTATION_LOG.md and scientific studies to EXPERIMENT_LOG.md. Record local milestone commits or their exact blockers, novelty progress, and offline-readiness evidence. Avoid vague entries such as "tests pass" without identifying which suite and configuration.
 
-## Open blockers
+## Original kit blockers (historical)
 
 No attempted implementation blockers have been observed yet. Missing local OBD data is an expected prerequisite for real-data runs, not evidence of a failed download. Do not pre-fill test success or installation success here.
 
@@ -67,3 +73,9 @@ Stage 7 verification. countercheck benchmark --config configs/coverage.yaml --ou
 ## Stage 8 • 2026-12-12T14:04:00+05:30 • previous revision a9e32f9
 
 C01 risk/decision tradeoff. Reviewed primary papers linked in docs/NOVELTY_AND_ABLATIONS.md. pytest -q tests/test_ablation.py passed. python scripts/ablation.py pilot and python scripts/ablation.py final exited 0. 100 complete held-out attempts, 18.0 s. Negative result retained, fixed diagnostics unchanged. Next scoped offline rehearsal.
+
+## Stage 9 • 2026-12-12T14:07:03+05:30 • previous revision fc15956
+
+Ubuntu stage 9. Dev browser attempts artifacts/offline/browser-dev1 and browser-dev2 hit a DOM race then slider timeout. Fixed waits and range selectors. .venv/bin/python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1 --server.port 8519 --browser.gatherUsageStats false --server.headless true --server.fileWatcherType none then .venv/bin/python scripts/browser_smoke.py --url http://127.0.0.1:8519 --output artifacts/offline/browser-dev3 passed. After shutdown .venv/bin/python scripts/browser_smoke.py --report artifacts/paired/verdict.html --output artifacts/offline/report-dev1 passed.
+gcc -Wall -Werror scripts/deny_tcp.c -o artifacts/offline/probe and artifacts/offline/probe .venv/bin/python -V verified EACCES on TCP connect. .venv/bin/python scripts/offline_smoke.py exited 0 with fresh/cached dd708f8606cceb58, live abstention, both OBD runs and standalone images after shutdown. artifacts/offline/check-nmtn9e0w/evidence.json records commands and exits. No global network changes. Full disconnection and PowerShell untested.
+Initial audit script lint B023 corrected by binding current score frame. Final ruff check . passed, python scripts/audit_evidence.py passed 700 + 100 and three DR records, 842 artifacts indexed. python scripts/validate_kit.py --strict passed and pytest -q 39 passed. README and docs/08_DEMO_RUNBOOK.md explain scripts/run_demo.sh. Local Git used existing configured placeholder email unchanged. Prior staged whitespace warnings corrected (experiment entry stage 6 and README stage 7). Next optional presentation-machine rehearsal, obtain deployed policy history for a stronger real comparison.
