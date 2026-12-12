@@ -26,7 +26,11 @@ The synthetic demo meets the official MVP. A target that chooses A1 with probabi
 
 [Per-seed table](../artifacts/coverage/runs.csv), [metrics](../artifacts/coverage/metrics.csv), [checks](../artifacts/coverage/checks.csv), [coverage plot](../artifacts/coverage/figures/coverage.png), [failures](../artifacts/coverage/failures.json). The method-level abstentions column repeats the primary DR decision count. Attempt files retain folds and seeds. Sum of successful replication timings was 126.2 s, resumed process peak RSS 457448 KiB. The summary elapsed time covers the resumed invocation only.
 
-## Real-data limitations
+## Full-release follow-up
+
+[Study F01](FULL_OBD.md) processed 26,892,285 archive records and evaluated every eligible first-slot row across three campaigns. Both directions in campaign `all` showed narrower intervals and closer agreement with the opposite arm than in the sample. The click count cleared the threshold in every campaign. BTS reconstruction and support problems remained, so all six decisions were withheld.
+
+## Original sample limitations
 
 Both directions ran on the [official sample](https://github.com/st-tech/zr-obp/tree/8cbd5fa4558b7ad2ba4781546d6604e4cc3e07c4/obd), campaign all, position 0 of three, 80 items, inclusive common window 2019-11-24 00:04:18.003510 to 2019-11-30 23:52:40.029821 UTC. Day-group fits are retrospective. Six-hour blocks approximate dependence without user identifiers. Target minus observed source uses paired rows. The opposite arm is a noisy comparator with separate sampling uncertainty.
 

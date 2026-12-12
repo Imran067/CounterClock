@@ -135,3 +135,25 @@ def test_interval_at_zero_and_support_flag(tmp_path: Path):
     view.render(record, tmp_path / "support_case")
     card = (tmp_path / "support_case" / "verdict.html").read_text()
     assert "No reliable verdict" in card and d["support_reason"] in card
+
+
+@pytest.mark.obd
+def test_saved_full_campaigns():
+    base = config.ROOT / "artifacts/full-study"
+    if not all(
+        (base / g / d / "run.json").exists()
+        for g in ("all", "men", "women")
+        for d in ("random_to_bts", "bts_to_random")
+    ):
+        pytest.skip("Full release results are optional")
+    app = AppTest.from_file(str(APP), default_timeout=40).run()
+    app.radio[0].set_value("Real-data evaluation").run()
+    for g in ("all", "men", "women"):
+        app.selectbox[1].set_value("Full release · " + g).run()
+        for d in ("random_to_bts", "bts_to_random"):
+            app.selectbox[0].set_value(d).run()
+            assert not app.exception and not app.error
+            record = json.loads((base / g / d / "run.json").read_text())
+            assert any(record["run_id"] in w.value for w in app.caption)
+            dr = next(e for e in record["estimates"] if e["method"] == "dr")
+            assert f"{dr['uplift'] * 100:+.2f} pp" in [w.value for w in app.metric]

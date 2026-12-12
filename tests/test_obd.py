@@ -168,3 +168,38 @@ def test_reject_invalid_policy(sample, kwargs):
     table(sample, **kwargs)
     with pytest.raises(ValueError):
         prepare(sample, "random_to_bts")
+
+
+def test_uncapped_index_matches_source_and_rejects_changes(sample, tmp_path, monkeypatch):
+    import countercheck.obd as module
+    from countercheck.config import ROOT, Config
+
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from index_full_obd import index
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    paths = list(tmp_path.glob("*/*/all.csv")) + list(tmp_path.glob("*/*/item_context.csv"))
+    manifest = dict(
+        sample="Fixture",
+        sha256={
+            str(p.relative_to(tmp_path)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
+        },
+    )
+    (tmp_path / "source.json").write_text(json.dumps(manifest))
+    expected, *_ = prepare(sample, "bts_to_random")
+    sample.obd.row_selection = "all_eligible_indexed"
+    with pytest.raises(ValueError):
+        Config.model_validate(sample.model_dump())
+    sample.obd.row_limit_per_arm = None
+    c = Config.model_validate(sample.model_dump())
+    folder = tmp_path / "data/processed/position_all"
+    index(c, folder)
+    actual, _, _, meta, _ = prepare(c, "bts_to_random")
+    for key in ["timestamp", "action", "reward", "pscore", "x_user_feature_0"]:
+        np.testing.assert_array_equal(expected[key], actual[key])
+    assert meta["row_counts"]["bts_raw"] == 84
+    assert meta["row_counts"]["bts_sampled"] == 28
+    assert actual.row_id.tolist() == [int(x.split("-")[-1]) for x in expected.row_id]
+    (folder / "bts-0.parquet").write_bytes(b"changed fixture")
+    with pytest.raises(ValueError, match="part mismatch"):
+        prepare(c, "bts_to_random")

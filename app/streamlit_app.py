@@ -354,8 +354,17 @@ def real_data() -> None:
         ["random_to_bts", "bts_to_random"],
         format_func=lambda name: name.replace("_to_", " → ").upper(),
     )
-    directory = ARTIFACTS / "obd" / direction
+    releases = {"Official sample · all": ARTIFACTS / "obd"}
+    for campaign in ("all", "men", "women"):
+        folder = ARTIFACTS / "full-study" / campaign
+        if any(folder.glob("*/run.json")):
+            releases[f"Full release · {campaign}"] = folder
+    selection = st.selectbox("Saved dataset and campaign", list(releases))
+    directory = releases[selection] / direction
     path = directory / "run.json"
+    if not path.is_file() and selection.startswith("Full"):
+        st.info("No saved full-release result for this direction. See docs/FULL_OBD.md.")
+        return
     if not path.is_file():
         st.info(
             "No saved result for this direction. Prepare the official sample in data/raw/obd and run the local command below."
@@ -372,6 +381,10 @@ def real_data() -> None:
         view.validate(record)
         if record["dataset"]["kind"] != "obd":
             raise ValueError("Expected a real-data record.")
+        if record["dataset"]["name"] != direction or (
+            record["dataset"]["cohort"]["campaign"] != selection.split()[-1]
+        ):
+            raise ValueError("Saved direction or campaign does not match selection.")
     except (OSError, ValueError, ValidationError) as error:
         st.error(f"Cannot read {path.name}. {error}")
         return

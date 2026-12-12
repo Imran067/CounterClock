@@ -106,14 +106,14 @@ class OBD(Strict):
     position: Seed
     position_mapping: Literal["validate_global_from_source"]
     directions: list[Literal["random_to_bts", "bts_to_random"]]
-    row_limit_per_arm: PositiveInt
+    row_limit_per_arm: PositiveInt | None
     policy_artifact: str
     policy_metadata: str
     time_start: str | None
     time_end: str | None
     time_window_rule: Literal["common_intersection_before_outcome_inspection"]
     time_split_fraction: Open
-    row_selection: Literal["seeded_uniform_within_common_window"]
+    row_selection: Literal["seeded_uniform_within_common_window", "all_eligible_indexed"]
     allow_download: Literal[False]
     bts_monte_carlo_simulations: PositiveInt
     bts_monte_carlo_seed: Seed
@@ -152,7 +152,8 @@ class Config(Strict):
         ) != (synthetic, synthetic, not synthetic, *([synthetic] * 5)):
             raise ValueError("Inconsistent data, reference, fold or resampling settings")
         if o and (
-            i.formal_bound.enabled
+            (o.row_limit_per_arm is None) != (o.row_selection == "all_eligible_indexed")
+            or i.formal_bound.enabled
             or self.sensitivity.enabled
             or i.nuisance_mode != "fixed_nuisance"
             or (o.time_start and o.time_end and o.time_start >= o.time_end)

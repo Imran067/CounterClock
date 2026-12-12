@@ -114,31 +114,44 @@ def _sample(
     start: pd.Timestamp,
     end: pd.Timestamp,
     file_hash: str,
+    indexed_frame: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     limit = c.obd.row_limit_per_arm
     eligible = 0
     sample = pd.DataFrame()
-    for frame in _chunks(path, c, arm, ids):
-        frame = frame.loc[(frame.position == c.obd.position) & frame.timestamp.between(start, end)]
-        if frame.empty:
-            continue
-        eligible += len(frame)
-        # Keeping the smallest independent random priorities gives uniform
-        # sampling without replacement, even for a multi-chunk input.
-        frame = frame.assign(priority=rng.random(len(frame)))
-        sample = pd.concat([sample, frame]).nsmallest(limit, "priority")
+    if indexed_frame is not None:
+        sample = indexed_frame.loc[indexed_frame.timestamp.between(start, end)]
+        eligible = len(sample)
+    else:
+        for frame in _chunks(path, c, arm, ids):
+            frame = frame.loc[
+                (frame.position == c.obd.position) & frame.timestamp.between(start, end)
+            ]
+            if frame.empty:
+                continue
+            eligible += len(frame)
+            # Keeping the smallest independent random priorities gives uniform
+            # sampling without replacement, even for a multi-chunk input.
+            frame = frame.assign(priority=rng.random(len(frame)))
+            sample = pd.concat([sample, frame]).nsmallest(limit, "priority")
     if sample.empty:
         raise ValueError(f"{path}: no eligible observations")
     counts[arm + "_missing_required"] = 0
     counts[arm + "_eligible"] = eligible
     counts[arm + "_sampled"] = len(sample)
-    sample = sample.drop(columns="priority").sort_values("timestamp", kind="stable")
-    sample["row_id"] = [f"{arm}-{file_hash}-{i}" for i in sample.index]
+    if indexed_frame is None:
+        sample = sample.drop(columns="priority")
+        sample["row_id"] = [f"{arm}-{file_hash}-{i}" for i in sample.index]
+    sample = sample.sort_values("timestamp", kind="stable")
     sample["action"] = pd.Index(ids).get_indexer(sample.item_id)
     sample["group"] = sample.timestamp.dt.floor(c.model.group_frequency)
-    sample["behavior_policy"] = arm
-    sample["campaign"] = c.obd.campaign
+    sample["behavior_policy"] = pd.Categorical.from_codes(
+        np.zeros(len(sample), dtype="int8"), [arm]
+    )
+    sample["campaign"] = pd.Categorical.from_codes(
+        np.zeros(len(sample), dtype="int8"), [c.obd.campaign]
+    )
     for key in ("session_id", "impression_id"):
         if key in sample:
             if (
@@ -307,6 +320,44 @@ def _time_gap(
     ), audit
 
 
+def _indexed(c, ids, files, paths, counts, directory):
+    """Read a position index produced by scripts/index_full_obd.py."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    index = read(directory / "index.json")
+    arms = {}
+    windows = []
+    for arm in ARMS:
+        entry = index[arm]
+        if (
+            entry["ids"] != ids
+            or entry["position"] != c.obd.position
+            or entry["tolerance"] != c.diagnostics.policy_probability_tolerance
+            or entry["sha256"] != files[paths[arm]]["sha256"]
+        ):
+            raise ValueError("Position index does not match source or configuration")
+        parts = []
+        for filename, checksum in entry["parts"]:
+            path = directory / filename
+            if path.parent != directory or _source(path)["sha256"] != checksum:
+                raise ValueError("Position index part mismatch")
+            parts.append(pq.read_table(path, use_threads=False))
+        data = pa.concat_tables(parts).to_pandas(use_threads=False)
+        del parts
+        if (
+            not data.row_id.is_unique
+            or not data.row_id.between(0, entry["raw"] - 1).all()
+            or not (data.position == c.obd.position).all()
+        ):
+            raise ValueError("Invalid position or source row identities")
+        counts[arm + "_raw"] = entry["raw"]
+        counts[arm + "_at_position"] = len(data)
+        arms[arm] = data
+        windows.append((data.timestamp.min(), data.timestamp.max()))
+    return arms, windows
+
+
 def prepare(c: Config, direction: str) -> tuple[pd.DataFrame, np.ndarray, dict, dict, np.ndarray]:
     """Read the two local arms and return only the scoring arm as feedback."""
     o = c.obd
@@ -332,7 +383,13 @@ def prepare(c: Config, direction: str) -> tuple[pd.DataFrame, np.ndarray, dict, 
         raise ValueError("Inconsistent item universe across arms")
     action_map = [dict(index=i, source_id=str(raw)) for i, raw in enumerate(ids)]
     counts = {}
-    windows = [_bounds(path, c, arm, ids, counts) for arm, path in paths.items()]
+    indexed = o.row_selection == "all_eligible_indexed"
+    if indexed:
+        directory = ROOT / "data/processed" / ("position_" + o.campaign)
+        frames, windows = _indexed(c, ids, files, paths, counts, directory)
+        provenance["index_sha256"] = _source(directory / "index.json")["sha256"]
+    else:
+        windows = [_bounds(path, c, arm, ids, counts) for arm, path in paths.items()]
     start = max(t[0] for t in windows)
     end = min(t[1] for t in windows)
     if o.time_start is not None:
@@ -357,7 +414,16 @@ def prepare(c: Config, direction: str) -> tuple[pd.DataFrame, np.ndarray, dict, 
     }
     arms = {
         arm: _sample(
-            path, c, arm, ids, counts, seeds[arm + "_cap"], start, end, files[path]["sha256"]
+            path,
+            c,
+            arm,
+            ids,
+            counts,
+            seeds[arm + "_cap"],
+            start,
+            end,
+            files[path]["sha256"],
+            frames.pop(arm) if indexed else None,
         )
         for arm, path in paths.items()
     }
@@ -426,7 +492,9 @@ def prepare(c: Config, direction: str) -> tuple[pd.DataFrame, np.ndarray, dict, 
         support_reason=reason,
         transform_history=[
             "Global positions 1..3 to 0..2",
-            "Select fixed position, common window, then seeded row cap",
+            "All eligible rows in common window. row_id is zero-based CSV record offset within the source arm."
+            if indexed
+            else "Select fixed position, common window, then seeded row cap",
         ],
         notes=notes,
     )
@@ -447,4 +515,4 @@ def prepare(c: Config, direction: str) -> tuple[pd.DataFrame, np.ndarray, dict, 
         policy_audit=audit,
         absent_target_actions=absent,
     )
-    return df, target, bench, metadata, df.timestamp.dt.floor(c.inference.block_duration).to_numpy()
+    return df, target, bench, metadata, df.timestamp.dt.floor(c.inference.block_duration).array.asi8

@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from scipy.sparse import csr_matrix
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold, KFold
 from sklearn.preprocessing import OneHotEncoder
@@ -8,6 +9,42 @@ from .config import Config
 from .estimators import policy, reduce_predictions, validate
 from .storage import sha
 from .synthetic import seeds
+
+
+def _context_columns(df: pd.DataFrame, c: Config) -> list[str]:
+    if c.model.feature_set != "context_and_action":
+        return []
+    return [k for k in df if k.startswith("x_")]
+
+
+def _training_matrix(train, encoder, raw, columns, batch):
+    """Fit the same one-hot vocabulary without expanding all hashed strings.
+
+    One example per observed training value is sufficient for OneHotEncoder
+    with its default unweighted categories. Candidate item features are fixed
+    by action. The complete training set, including repeats, goes to the model.
+    """
+    representative = ~train.action.duplicated()
+    for key in columns:
+        representative |= ~train[key].duplicated()
+    subset = train.loc[representative]
+    encoder.fit(raw(subset, subset.action.to_numpy()))
+
+    # Every training value is known, so each input column contributes one
+    # nonzero per row. Allocate once instead of stacking partial matrices.
+    width = encoder.n_features_in_
+    nnz = len(train) * width
+    indices = np.empty(nnz, dtype=np.int32)
+    for start in range(0, len(train), batch):
+        part = train.iloc[start : start + batch]
+        block = encoder.transform(raw(part, part.action.to_numpy()))
+        if block.nnz != len(part) * width:
+            raise ValueError("Training vocabulary omitted a category")
+        indices[start * width : (start + len(part)) * width] = block.indices
+    return csr_matrix(
+        (np.ones(nnz), indices, np.arange(0, nnz + 1, width, dtype=np.int32)),
+        shape=(len(train), sum(map(len, encoder.categories_))),
+    )
 
 
 def predictor(train: pd.DataFrame, c: Config, seed: int):
@@ -26,7 +63,7 @@ def predictor(train: pd.DataFrame, c: Config, seed: int):
             x = data.x_segment.to_numpy()
             return np.column_stack([a, x, x * a] if m.feature_set == "context_and_action" else [a])
     else:
-        columns = [k for k in train if k.startswith("x_") and m.feature_set == "context_and_action"]
+        columns = _context_columns(train, c)
         encoder = OneHotEncoder(handle_unknown="ignore")
 
         def raw(data, a):
@@ -37,7 +74,7 @@ def predictor(train: pd.DataFrame, c: Config, seed: int):
                     frame[f"item_{j}"] = column
             return frame
 
-        encoder.fit(raw(train, train.action.to_numpy()))
+        matrix = _training_matrix(train, encoder, raw, columns, c.resources.batch_size)
 
         def features(data, a):
             return encoder.transform(raw(data, a))
@@ -58,7 +95,9 @@ def predictor(train: pd.DataFrame, c: Config, seed: int):
             )
     if family != "lightgbm":
         model = LogisticRegression(max_iter=m.max_iter, random_state=seed)
-    model.fit(features(train, train.action.to_numpy()), y)
+    if c.mode == "synthetic":
+        matrix = features(train, train.action.to_numpy())
+    model.fit(matrix, y)
 
     def predict(data, a):
         matrix = features(data, np.full(len(data), a))
@@ -67,6 +106,22 @@ def predictor(train: pd.DataFrame, c: Config, seed: int):
         return model.predict_proba(matrix)[:, 1]
 
     return predict, family
+
+
+def _context_cache(held, c, predict, k):
+    """Share predictions only within this fold and only for identical inputs."""
+    columns = _context_columns(held, c)
+    if not columns:
+        codes = np.zeros(len(held), dtype=np.int32)
+        first = np.array([0])
+    else:
+        codes = held.groupby(columns, sort=False, observed=True, dropna=False).ngroup()
+        first = np.flatnonzero(~codes.duplicated())
+        codes = codes.to_numpy()
+    if len(first) > c.resources.batch_size:
+        return None, None
+    unique = held.iloc[first]
+    return np.column_stack([predict(unique, a) for a in range(k)]), codes
 
 
 def cross_fit(
@@ -87,11 +142,13 @@ def cross_fit(
         raise ValueError("Missing time groups")
     else:
         folds = KFold(splits, shuffle=True, random_state=streams["folds"]).split(df)
-    pieces, manifest = [], []
+    outputs, manifest = {}, []
+    inputs = df
+    if c.mode == "obd":
+        inputs = df[["action", "reward", *_context_columns(df, c)]]
     batch = c.resources.batch_size
     for fold, (fit, test) in enumerate(folds):
-        train = df.iloc[fit]
-        predict, backend = predictor(train, c, streams["model"] + fold)
+        predict, backend = predictor(inputs.iloc[fit], c, streams["model"] + fold)
         manifest.append(
             dict(
                 fold=fold,
@@ -102,11 +159,24 @@ def cross_fit(
                 held_hash=sha(test.tobytes()),
             )
         )
+        cache, codes = None, None
+        if c.mode == "obd":
+            cache, codes = _context_cache(inputs.iloc[test], c, predict, k)
         for start in range(0, len(test), batch):
-            rows = df.iloc[test[start : start + batch]]
-            q = np.column_stack([predict(rows, a) for a in range(k)])
+            positions = test[start : start + batch]
+            rows = df.iloc[positions]
+            q = (
+                cache[codes[start : start + batch]]
+                if cache is not None
+                else np.column_stack([predict(rows, a) for a in range(k)])
+            )
             part = reduce_predictions(
                 rows, q, target, reference, c.diagnostics.policy_probability_tolerance
             )
-            pieces.append(part.assign(fold_id=fold))
-    return pd.concat(pieces).loc[df.index], manifest
+            part["fold_id"] = fold
+            if not outputs:
+                outputs = {key: np.empty(len(df), dtype=part[key].to_numpy().dtype) for key in part}
+            for key in part:
+                outputs[key][positions] = part[key].to_numpy()
+        del predict
+    return pd.DataFrame(outputs, index=df.index, copy=False), manifest

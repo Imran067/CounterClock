@@ -2,7 +2,7 @@
 
 CounterCheck estimates how a proposed policy would perform on the same population as a logged policy. Explore a before/after reversal, compare estimators, and see when sparse rewards or poor overlap make a verdict unreliable.
 
-The [evaluation report](docs/FINAL_REPORT.md) covers 700 synthetic runs and both directions of the Open Bandit Dataset sample. Private source PDFs and generated run directories stay local. You can run the synthetic demo and tests from a fresh clone.
+The [evaluation report](docs/FINAL_REPORT.md) covers 700 synthetic runs and both directions of the Open Bandit Dataset sample. The [full-release study](docs/FULL_OBD.md) adds all three campaigns and six comparisons. Private source PDFs and generated run directories stay local. You can run the synthetic demo and tests from a fresh clone.
 
 ## Run on Ubuntu
 
@@ -36,7 +36,7 @@ Repeat the identical benchmark command to resume matching attempts. Use --overwr
 
 ## Optional real-data setup
 
-The OBD viewer reads `artifacts/obd`. To prepare missing inputs on Linux x86-64 only, use these one-time steps while online, skipping existing files and environments.
+The OBD viewer defaults to `artifacts/obd`. The saved dataset selector also detects `artifacts/full-study/{all,men,women}`. To prepare missing inputs on Linux x86-64 only, use these one-time steps while online, skipping existing files and environments.
 
 ```bash
 .venv/bin/python compat/fetch_sample.py
