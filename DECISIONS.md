@@ -35,3 +35,4 @@ These are explicit engineering choices for the build kit. They do not rewrite th
 
 For any change, add: decision ID, date/timezone, previous behavior, new behavior, reason, impacted estimand/requirements/tests, and actual validation. Do not silently erase earlier decisions. Keep the scope of an unavailable component visible.
 D22 2026-12-12T13:49:42+05:30 • jsonschema moved from dev to runtime to enforce record validation. Python 3.12 and strict kit checks passed. CLI uses root-relative configs.
+D23 2026-12-12T13:53:21+05:30 • Exact row bootstrap via multinomial counts on identical score vectors. Block draws weight block totals by sampled sizes. Refit groups duplicates. Tests cover paired ratios, fallback and refits.

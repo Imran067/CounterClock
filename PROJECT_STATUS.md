@@ -43,3 +43,7 @@ pytest -q tests/test_simulator.py passed 2. countercheck simulate --config confi
 ## Stage 2 • 2026-12-12T13:51:09+05:30 • previous revision d117741
 
 Native pooled logistic interaction and LightGBM predictors, group-safe cross-fitting, validated batched reductions, five methods and restricted replay. ruff format and ruff check --fix followed by pytest -q tests/test_math.py passed 5 including DR identity, fixed and factual reference, disjoint label sentinel and rejection. Legacy isolated compatibility checks tracked under stage 4. Next paired inference.
+
+## Stage 3 • 2026-12-12T13:53:21+05:30 • previous revision d71a3da
+
+Paired fixed/refit bootstrap, bounded IPW, schema-validated publication, diagnostics and verdict. pytest -q tests/test_inference.py passed 4. countercheck run --config configs/smoke.yaml --output artifacts/paired succeeded including HTML and PNGs. Sensitivity connection pending stage 5. Next real workflow.

@@ -55,3 +55,5 @@ No experiment entries yet.
 Development smoke, seed 2026. artifacts/slice/evaluation/comparison.csv shows observed +3.75 pp and before IPW −1.0875 pp. One pipeline check only. Next test DR arithmetic and average behavior over 10 development seeds 100–109, smoke settings.
 ## 2 • 2026-12-12T13:51:09+05:30
 Development 10/10 smoke seeds 100–109 via generate → cross_fit → scores, tau 10. DR uplift in seed order −.003809, −.011076, −.003264, −.009121, −.007044, −.012888, −.014156, −.003173, −.014787, −.005770. Mean −.008509 against −.0072. Direction consistent, small pilot cannot certify calibration. Next preliminary percentile coverage on same seeds, 50 draws.
+## 3 • 2026-12-12T13:53:21+05:30
+Preliminary DR intervals via infer on configs/smoke.yaml seeds 100–109. 9/10 covered (108 missed), 50 draws only. Not final evidence. OBD comparison registered for configs/obd.yaml both directions, no selection, descriptive sample only. Compare target estimates with opposite arm and flag sparse rewards and reconstruction mismatch.
