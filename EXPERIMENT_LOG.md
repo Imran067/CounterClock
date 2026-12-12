@@ -53,3 +53,5 @@ A negative scientific result can be a correct implementation and a useful findin
 No experiment entries yet.
 ## 1 • 2026-12-12T13:49:42+05:30
 Development smoke, seed 2026. artifacts/slice/evaluation/comparison.csv shows observed +3.75 pp and before IPW −1.0875 pp. One pipeline check only. Next test DR arithmetic and average behavior over 10 development seeds 100–109, smoke settings.
+## 2 • 2026-12-12T13:51:09+05:30
+Development 10/10 smoke seeds 100–109 via generate → cross_fit → scores, tau 10. DR uplift in seed order −.003809, −.011076, −.003264, −.009121, −.007044, −.012888, −.014156, −.003173, −.014787, −.005770. Mean −.008509 against −.0072. Direction consistent, small pilot cannot certify calibration. Next preliminary percentile coverage on same seeds, 50 draws.
