@@ -64,3 +64,7 @@ Stage 4 isolated .venv-obp already created, no active installer. uv pip install 
 ## Stage 5 • 2026-12-12T13:57:20+05:30 • previous revision 84b2efe
 
 Implemented float64 shared-weight scan and evaluator-only calibration after interrupted independent work left no solver files. pytest -q tests/test_sensitivity.py passed 3 including enumeration up to 4096 corners, fixture crossing at 4 and nominal/tipping cases. countercheck run --config configs/simpson.yaml --output artifacts/simpson passed. Next dashboard acceptance.
+
+## Stage 6 • 2026-12-12T13:57:47+05:30 • previous revision c63b4b3
+
+pytest -q tests/test_ui.py passed 4 after config correction. Validated cached runs, stale settings, displayed units and HTML/CSV agreement, missing data, registry of OBD results. Rehearsal now proceeds to clean install and research matrix. ruff check . found unsorted imports and nine missing strict arguments in original kit scripts.
