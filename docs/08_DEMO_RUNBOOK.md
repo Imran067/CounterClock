@@ -21,6 +21,8 @@ Choose Synthetic lab → Population shift · Simpson → Run analysis. With seed
 
 ## 4. Four-minute presentation script
 
+For a two-person handoff see the [judging review](JUDGING.md). Close with **Study results** in the sidebar. Compare the primary model test with both secondary cases. The same [saved summary](STUDY_RESULTS.md) opens without the dashboard or raw files.
+
 ### 0:00–0:30 — State the question
 
 Suggested narration:

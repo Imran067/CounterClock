@@ -49,6 +49,8 @@ Both directions ran on the [official sample](https://github.com/st-tech/zr-obp/t
 
 ### C02 follow-up
 
+A [follow-up model comparison](STUDY_RESULTS.md) ran 300 additional paired trials. Logistic C02 increased RMSE 6.51% versus LightGBM C02 in the primary test. Secondary reductions of 58.07% on reversed rewards and 18.48% at moderate overlap do not support a universal switch. See the [judging review](JUDGING.md) for scope and presentation risks.
+
 The [registered signed contrast study](NOVELTY_AND_ABLATIONS.md) completed 900 fresh simulations. In 300 poor-overlap runs the candidate reduced RMSE by 26.37% versus DR, with higher absolute bias. DM and Switch-DR had slightly lower RMSE than the candidate. In the exploratory full OBD comparison, C02 and DRos were effectively tied. Keep DR primary. The limited benefit does not establish originality or broad superiority.
 
 ## Requirement evidence
@@ -62,7 +64,7 @@ The commands and revisions for these checks are in [the implementation journal](
 | R03, R04, R07, R13 | Verified | tests/test_math.py, tests/test_pipeline.py, compat/parity.py, fold manifests. Logistic includes interaction. Switch bias remains visible. |
 | R06, R18 | Verified | B01 seven scenarios, paired full-feature control and restricted target-only replay. |
 | R08, R12, R14 | Verified within assumptions | tests/test_inference.py, paired rows or blocks, separate bounded target value. No OBD guarantee. |
-| R09, R10, R11 | Verified on sample only | tests/test_obd.py, tests/test_missing.py and both audit records above. To assess exact historical BTS correspondence obtain time-indexed deployed policy probabilities. |
+| R09, R10, R11 | Verified on sample and full release | tests/test_obd.py, tests/test_missing.py, sample audits and [six F01 comparisons](FULL_OBD.md). To assess exact historical BTS correspondence obtain time-indexed deployed policy probabilities. |
 | R15, R16, R20 | Verified for binary synthetic | tests/test_sensitivity.py and checks.csv. A multi-action extension would need a new derivation. |
 | R19 | Verified evaluation, mixed scientific result | B01, 100 seeds per scenario. Confounded coverage failed and rare-click accuracy missed. |
 | R21, R22 | Verified | tests/test_ui.py, offline screenshots and saved HTML including appended methods. |

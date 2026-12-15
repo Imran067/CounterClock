@@ -400,10 +400,22 @@ st.set_page_config(page_title="CounterCheck", layout="wide")
 st.title("CounterCheck")
 st.markdown("**Did the policy actually work?**")
 source = st.sidebar.radio(
-    "Data source", ["Synthetic lab", "Real-data evaluation", "Saved synthetic run"]
+    "Data source", ["Synthetic lab", "Real-data evaluation", "Saved synthetic run", "Study results"]
 )
 if source == "Synthetic lab":
     synthetic()
+elif source == "Study results":
+    report = ROOT / "docs" / "STUDY_RESULTS.md"
+    if report.is_file():
+        st.markdown(report.read_text(encoding="utf-8"))
+        st.download_button(
+            "Download study results",
+            report.read_bytes(),
+            file_name=report.name,
+            mime="text/markdown",
+        )
+    else:
+        st.warning("Study results are unavailable. Restore docs/STUDY_RESULTS.md.")
 elif source == "Real-data evaluation":
     real_data()
 else:

@@ -66,3 +66,7 @@ Nine-method study completed 900/900 simulations and six exploratory full-OBD com
 ## C02 model comparison • 2026-12-16T00:40:00+05:30 • base 14eb729
 
 In /home/imran/Documents/CounterClock, .venv/bin/python scripts/c02_models.py pilot then final completed 6 and 300 paired trials. .venv/bin/pytest -q tests/test_c02_models.py passed 2. Primary RMSE improvement failed, two secondary improvements documented in docs/NOVELTY_AND_ABLATIONS.md. Next expose findings in the demo.
+
+## Judging and demo • 2026-12-16T00:41:42+05:30 • previous 853fb33
+
+See docs/JUDGING.md and launch scripts/run_demo.sh → Study results. .venv/bin/pytest -q --tb=short passed 57. .venv/bin/ruff check . and .venv/bin/python scripts/validate_kit.py --strict passed. Static report and missing-file behavior tested with AppTest. Device-disconnected rehearsal and deployed policy reconstruction remain open.

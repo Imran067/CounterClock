@@ -157,3 +157,18 @@ def test_saved_full_campaigns():
             assert any(record["run_id"] in w.value for w in app.caption)
             dr = next(e for e in record["estimates"] if e["method"] == "dr")
             assert f"{dr['uplift'] * 100:+.2f} pp" in [w.value for w in app.metric]
+
+
+@pytest.mark.integration
+def test_study_results_and_missing_report(tmp_path, monkeypatch):
+    app = AppTest.from_file(str(APP), default_timeout=30).run()
+    app.radio[0].set_value("Study results").run()
+    assert not app.exception
+    report = (config.ROOT / "docs/STUDY_RESULTS.md").read_text().strip()
+    assert report in [element.value for element in app.markdown]
+    assert "6.51% higher" in report and "zero reliable verdicts" in report
+    assert len(app.get("download_button")) == 1
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    app.run()
+    assert not app.exception and "unavailable" in app.warning[0].value
+    assert not app.get("download_button")

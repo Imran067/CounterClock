@@ -4,6 +4,8 @@ CounterCheck estimates how a proposed policy would perform on the same populatio
 
 The [evaluation report](docs/FINAL_REPORT.md) covers 700 synthetic runs and both directions of the Open Bandit Dataset sample. The [full-release study](docs/FULL_OBD.md) adds all three campaigns and six comparisons. Private source PDFs and generated run directories stay local. You can run the synthetic demo and tests from a fresh clone.
 
+For the competition, see the [judging review](docs/JUDGING.md). Choose **Study results** in the sidebar to read or download the [fixed evidence summary](docs/STUDY_RESULTS.md) without loading raw data.
+
 ## Run on Ubuntu
 
 From the repository root with Git and uv installed, run
