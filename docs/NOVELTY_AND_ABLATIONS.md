@@ -94,3 +94,37 @@ All 300 paired attempts completed in 117.37 seconds. Each used 20,000 before row
 | Moderate overlap | 0.66158 | 0.63014 | 0.51366 | −0.15886 to −0.07476 | +0.18485 → +0.22122 | 0.50227 → 0.41104 |
 
 The primary criterion failed. RMSE rose 6.51% and the interval included zero. Reversing the two action reward columns changed the effect from −0.72 to +0.72 pp while preserving assignment probabilities. Logistic C02 had 58.07% lower RMSE there, although logistic DM reached 0.62854 pp. At moderate overlap the reduction was 18.48%, with higher absolute bias, and logistic DRos reached 0.48065 pp. Secondary comparisons are descriptive without multiplicity adjustment. Dependence on the reward surface makes an automatic model switch hard to justify. There is no new estimator or real-data improvement claim. The complete 18 combinations per scenario are in artifacts/c02/models/final/summary.json.
+
+## C01 uncertainty extension and F01 audit registration • 2026-12-16T00:45:36+05:30
+
+Extend the C01 diagnostic comparison with a sampling-aware outer region for binary uplift. Closest related work is Dorn and Guo's MSM sensitivity analysis. Use exact Bonferroni binomial limits with odds constraints instead of quantile estimation. This is a calibration study. The known simulator requires Λ≈15.28, so prespecify 16 for the primary stress test, and 1, 2, 8 as controls. No per-seed oracle selection. Compare with ordinary paired 500-draw DR on the same 20,000 before decisions per seed. Require ≥90/100 covered and zero failures under configs/confounding.yaml 31000–31099 at 16. Report mean widths, Wilson intervals and wrong signs among all and sign-definite intervals. No utility claim if always ambiguous. Control configs/simpson.yaml 32000–32099. Keep DR and verdicts unchanged. Pilot 30998–30999 and 31998–31999 excluded, 4/4 in 4.71 s. CPU budget five minutes. Stop after 200 attempts. Run .venv/bin/python scripts/confounding_check.py final under artifacts/c01/confounding/final. Preserve failures, no replacements.
+
+F01 exploratory reuse of all three previously examined first-position BTS cohorts. Test a one-minute lag histogram of action counts smoothed with 10 frozen-policy pseudocounts vs frozen prior for predicting logged factual propensities. Empty previous minute uses frozen prior. Compare row-weighted MAE, maximum error and fraction beyond 0.005 per campaign. No rewards, no fitting on current minute, no revision of decisions or historical equivalence claims.
+
+### C01 extension results and derivation
+
+This diagnostic asks how much information remains once we allow hidden selection and sampling error together. It is separate from the globally normalized empirical sensitivity envelope. Assume independent identically distributed binary synthetic decisions, consistency, conditional exchangeability given the full latent state, positive support, constant known marginal action probabilities and fixed context-independent policies. Only the two registered presets are evaluated. The same odds distortion limit must hold for every latent state. Do not apply to OBD, estimated marginal probabilities or changing propensities.
+
+For action a write p = P(A=a), q = P(Y=1 | A=a) and e for its latent assignment probability. The odds restriction gives l = p+(1−p)/Λ ≤ p/e ≤ h = p+(1−p)Λ. By conditioning on the latent state, E[Y(a)] = E[pY/e | A=a]. The same identity holds for 1−Y. Conditional on the action count, form an exact 97.5% Clopper–Pearson interval [L,U] for q, or [0,1] for no observations. Intersect the reward and complement constraints to get
+
+    lower(a) = max(l L, 1 − h (1−L))
+    upper(a) = min(h U, 1 − l (1−U))
+
+Bonferroni gives simultaneous coverage of at least 95% for both action rates under the assumptions. Subtract the action-zero limits from opposite action-one limits and scale by the difference in fixed action-one probabilities, sorting endpoints for negative differences. This is a conservative outer confidence region for the population effect. It need not be sharp. It does not make the ordinary DR bootstrap valid or convert the existing sensitivity curve into a confidence interval. The design uses prior knowledge of this simulator to calibrate Λ. Real hidden bias cannot be read off the logs.
+
+All 200 attempts succeeded. Each row represents 100 independent seeds. Width is mean upper minus lower in percentage points. Directions describe the raw interval excluding zero before any verdict gate. Wrong counts divide by 100 for unconditional rates and by the directional count for conditional rates. With no directions, conditional error is undefined.
+
+| Scenario | Method | Covered / 100 (95% Wilson %) | Width | Directional | Wrong |
+|---|---|---:|---:|---:|---:|
+| Hidden | DR | 0 (0–3.7) | 0.7245 | 100 | 100 |
+| Hidden | Λ 1 | 0 (0–3.7) | 1.1905 | 100 | 100 |
+| Hidden | Λ 2 | 32 (23.7–41.7) | 5.7847 | 0 | 0 |
+| Hidden | Λ 8 | 100 (96.3–100) | 26.4465 | 0 | 0 |
+| Hidden | Λ 16 | 100 (96.3–100) | 49.6858 | 0 | 0 |
+| Simpson | DR | 97 (91.5–99.0) | 0.6503 | 100 | 0 |
+| Simpson | Λ 1 | 100 (96.3–100) | 1.0664 | 77 | 0 |
+| Simpson | Λ 2 | 100 (96.3–100) | 3.6333 | 0 | 0 |
+| Simpson | Λ 8 | 100 (96.3–100) | 15.6166 | 0 | 0 |
+| Simpson | Λ 16 | 100 (96.3–100) | 31.0246 | 0 | 0 |
+
+The primary coverage criterion passed at Λ 16. Even Λ 8 covered all observed effects despite excluding part of the generating mechanism. This illustrates why observed coverage cannot certify the odds assumption. The policy effect was −1.0044 pp in the hidden scenario. Every DR interval pointed the wrong way and the existing diagnostics withheld every verdict. In the Simpson control, all 100 DR verdicts indicated harm correctly. The new region sacrifices resolution. Its contribution is an auditable comparison of coverage against informativeness, with no claim of research priority. For the separate historical-policy analysis see [F01](FULL_OBD.md).

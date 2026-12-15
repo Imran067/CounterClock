@@ -75,3 +75,16 @@ With the locked environment including LightGBM, run the following from the proje
 ```
 
 Inspect `artifacts/c02/models/final/summary.json` and the [registered analysis](docs/NOVELTY_AND_ABLATIONS.md). The script resumes matching saved attempts and refuses changed specifications.
+
+## Stress-test hidden bias and historical policy mismatch
+
+After the locked setup, the first two commands run the binary synthetic study. The last two require the [full F01 artifacts](docs/FULL_OBD.md) and original policy exports, in order.
+
+```bash
+.venv/bin/python scripts/confounding_check.py pilot
+.venv/bin/python scripts/confounding_check.py final
+.venv/bin/python scripts/bts_history.py
+.venv/bin/python scripts/bts_completion.py
+```
+
+Read `artifacts/c01/confounding/final/summary.json` and the per-campaign JSON under `artifacts/full-study/completion`. Synthetic runs resume matching specifications. Historical scripts require fresh history and completion directories. Preserve earlier results when repeating the analysis.

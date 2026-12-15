@@ -52,3 +52,7 @@ The [sample source revision](https://github.com/st-tech/zr-obp/tree/8cbd5fa4558b
 ## C02 method sources • 12 December 2026
 
 Read [Su et al., ICML 2020, pages 4–5](https://proceedings.mlr.press/v119/su20a/su20a.pdf) for DRos and DRps and [OBP SelfNormalizedDoublyRobust implementation](https://zr-obp.readthedocs.io/en/latest/_modules/obp/ope/estimators.html#SelfNormalizedDoublyRobust) for the normalized correction. CounterCheck implements the equations locally. See [C02](NOVELTY_AND_ABLATIONS.md) for the signed adaptation, fixed parameters and limits of the prior-work search.
+
+## C01 extension and historical diagnostics • 16 December 2026
+
+Reviewed [Dorn and Guo, v3 abstract](https://arxiv.org/abs/2102.04543v3) on sharp marginal sensitivity analysis and [SciPy binomial interval documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats._result_classes.BinomTestResult.proportion_ci.html) on exact Clopper–Pearson limits. The binary reward/complement inequalities and Bonferroni construction are derived in [the study register](NOVELTY_AND_ABLATIONS.md). No quantile balancing algorithm is reproduced or novelty priority asserted. The [F01 lag forecasts](FULL_OBD.md) are local diagnostics on the same ZOZO data and frozen OBP export cited above.

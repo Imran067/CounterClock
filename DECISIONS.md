@@ -42,3 +42,5 @@ D24 • 2026-12-12T15:00:00+05:30 • User requested full OBD after the initial 
 D25 • 2026-12-12T15:15:45+05:30 • C02 uses signed optimistic shrinkage for research point estimates only. Keep the application’s primary DR, intervals, diagnostic gate and existing comparisons unchanged. Absolute bias increased on poor overlap. Primary evidence covers one scenario and one comparator.
 
 D26 • 2026-12-16T00:40:00+05:30 • Keep C02 v1 fixed and vary only its existing reward model within each paired scenario. This extends evaluation under D19 and D25. The failed primary comparison and mixed secondary results leave all production defaults unchanged.
+
+D27 • 2026-12-16T00:48:30+05:30 • Extend C01 with a separate conservative binary diagnostic for known constant nominal probabilities, retaining the original globally normalized MSM and DR. The F01 earlier-minute forecasts assess factual agreement only. They may violate support and are excluded from decision paths.

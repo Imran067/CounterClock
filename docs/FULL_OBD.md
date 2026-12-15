@@ -63,3 +63,20 @@ done
 ```
 
 Open **Real-data evaluation** in Streamlit and select the campaign and direction. The sample stays the default. The `artifacts/full-study` folder contains a comparison PDF, comparison.csv, resources.csv, process logs and per-direction run.json, audit.json, score tables and verdict cards. Each index stores source and partition hashes. The evaluator rechecks these before reading any indexed results. Data and generated artifacts stay local.
+
+## How well does the previous minute predict BTS?
+
+The diagnostic uses only the immediately preceding UTC minute. Across the three F01 BTS cohorts there are 8,065,473 first-position decisions over 10,080 observed minutes per campaign. The source is observed.parquet under each bts_to_random result. The scripts verify hashes and read only time, position, action and logged factual probability columns for prediction and scoring. No reward column enters the forecasts. The first minute and any gaps fall back to the frozen prior.
+
+1. **Count forecast** adds ten frozen-prior pseudocounts to the preceding minute's item counts and normalizes.
+2. **Probability completion** averages previously logged propensities for each item seen in that minute. It divides residual mass among unseen items proportional to the frozen prior. If the observed means exhaust the mass or every item appeared, it normalizes the observed vector. This additional exploratory check followed inspection of count errors.
+
+Each row scores only the probability of the action actually logged in the current minute. MAE and maximum errors use probability units. The last two columns count errors above 0.005 as fractions of rows and minutes with at least one predicted zero, respectively. Triples run from frozen to counts to completion.
+
+| Campaign | Rows | MAE | Maximum absolute error | Above tolerance | Completion minutes with zeros |
+|---|---:|---|---|---|---:|
+| all | 4,118,478 | .13549 / .04174 / .01973 | .94635 / .95412 / .95392 | 86.93% / 87.15% / 45.51% | 2,084 |
+| men | 1,358,869 | .11813 / .05975 / .01134 | .68627 / .69395 / .68448 | 93.43% / 92.06% / 40.31% | 355 |
+| women | 2,588,126 | .16844 / .04804 / .01753 | .95782 / .96270 / .96280 | 92.42% / 90.20% / 43.95% | 1,376 |
+
+Completion reduced MAE versus frozen by 85.44%, 90.40% and 89.59%. The maximum error increased in two campaigns. Rare actions are underrepresented by factual scoring. The public rows provide one chosen probability per decision and leave the other probabilities undetermined. Earlier rows cannot establish the current policy state. Exact reconstruction requires time-aligned deployed distributions or equivalent states and update rules. No fitted forecast enters OPE denominators, frozen targets, support checks or decisions. These exploratory comparisons reuse examined data and provide no evidence of improved reward estimation.

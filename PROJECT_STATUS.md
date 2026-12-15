@@ -70,3 +70,7 @@ In /home/imran/Documents/CounterClock, .venv/bin/python scripts/c02_models.py pi
 ## Judging and demo • 2026-12-16T00:41:42+05:30 • previous 853fb33
 
 See docs/JUDGING.md and launch scripts/run_demo.sh → Study results. .venv/bin/pytest -q --tb=short passed 57. .venv/bin/ruff check . and .venv/bin/python scripts/validate_kit.py --strict passed. Static report and missing-file behavior tested with AppTest. Device-disconnected rehearsal and deployed policy reconstruction remain open.
+
+## Limitation studies • 2026-12-16T00:48:30+05:30 • previous a22d68d
+
+README stress-test commands passed all 200 final simulations and three campaigns. .venv/bin/pytest -q tests/test_limitations.py --tb=short passed five, .venv/bin/ruff check . passed. New regions include zero under hidden assignment. Exact BTS and device-disconnected checks remain open. Next repeat scoped rehearsal.

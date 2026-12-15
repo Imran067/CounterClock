@@ -98,3 +98,18 @@ Evaluation extension of C02 v1 above and Su et al. shrinkage. Base 14eb729, scri
 ## C02 model results • 2026-12-16T00:39:47+05:30
 
 300/300 complete, zero errors, 117.369 s. All registered seed ranges retained in artifacts/c02/models/final/{case}-{seed}.json with spec.json and summary.json. Primary hypothesis failed. Logistic minus LightGBM C02 RMSE +0.06168 pp [−0.14359, +0.26606], 6.51% worse. Reversed −0.92795 [−1.34883, −0.48045], moderate −0.11648 [−0.15886, −0.07476] pp. Secondary descriptive improvements only. Logistic DM beat logistic C02 on reversed and logistic DRos beat it on moderate. No change to primary DR or deployment verdicts.
+
+## C01 uncertainty extension and F01 audit registration • 2026-12-16T00:45:36+05:30
+
+Extend the C01 diagnostic comparison with a sampling-aware outer region for binary uplift. Closest related work is Dorn and Guo's MSM sensitivity analysis. Use exact Bonferroni binomial limits with odds constraints instead of quantile estimation. This is a calibration study. The known simulator requires Λ≈15.28, so prespecify 16 for the primary stress test, and 1, 2, 8 as controls. No per-seed oracle selection. Compare with ordinary paired 500-draw DR on the same 20,000 before decisions per seed. Require ≥90/100 covered and zero failures under configs/confounding.yaml 31000–31099 at 16. Report mean widths, Wilson intervals and wrong signs among all and sign-definite intervals. No utility claim if always ambiguous. Control configs/simpson.yaml 32000–32099. Keep DR and verdicts unchanged. Pilot 30998–30999 and 31998–31999 excluded, 4/4 in 4.71 s. CPU budget five minutes. Stop after 200 attempts. Run .venv/bin/python scripts/confounding_check.py final under artifacts/c01/confounding/final. Preserve failures, no replacements.
+
+F01 exploratory reuse of all three previously examined first-position BTS cohorts. Test a one-minute lag histogram of action counts smoothed with 10 frozen-policy pseudocounts vs frozen prior for predicting logged factual propensities. Empty previous minute uses frozen prior. Compare row-weighted MAE, maximum error and fraction beyond 0.005 per campaign. No rewards, no fitting on current minute, no revision of decisions or historical equivalence claims.
+
+## F01 follow-up • 2026-12-16T00:46:45+05:30
+
+The registered count forecast reduced mean error in each campaign but left 87–92% outside tolerance. Exploratory second diagnostic on the same already examined cohorts. For each minute, use only the prior UTC minute's observed propensity means per item. Complete unobserved items with remaining mass proportional to the frozen prior. Normalize observed mass if it exhausts the budget or all actions are seen. Empty minute returns the prior. Same metrics, no rewards. This completion may assign zero probability and cannot establish support or historical identity.
+
+## C01 and F01 follow-up results • 2026-12-16T00:48:30+05:30
+
+C01 ran 200/200 in 92.85 s, no failures or replacements. Under hidden bias DR covered 0/100 and the separate Λ 16 outer region covered 100/100 but averaged 49.6858 pp wide and gave zero directions. Simpson DR 97/100 and Λ 1 region 100/100 with 77 directions. See docs/NOVELTY_AND_ABLATIONS.md and artifacts/c01/confounding/final/{spec,summary}.json and individual scenario-seed records. Coverage criterion met, no useful direction established under hidden selection.
+F01 3/3 cohorts completed both forecasts. Frozen → count → completion factual MAE was .13549 → .04174 → .01973 all, .11813 → .05975 → .01134 men, .16844 → .04804 → .01753 women. Exact policy mismatch persists. See docs/FULL_OBD.md and artifacts/full-study/{history,completion}/{spec,all,men,women}.json. Neither study changes verdicts.
