@@ -183,6 +183,37 @@ def dashboard(page):
             page.log[direction] = "missing"
         page.capture(direction)
 
+    # Stay on BTS → Random. The last saved campaign is women when F01 is present.
+    full = ROOT / "artifacts/full-study/women/bts_to_random/run.json"
+    if full.exists():
+        page.js("document.querySelectorAll('[data-testid=stSelectbox] input')[1].focus()")
+        for key, number in [("ArrowDown", 40), ("End", 35), ("Enter", 13)]:
+            for event in ("keyDown", "keyUp"):
+                page.call(
+                    "Input.dispatchKeyEvent",
+                    type=event,
+                    key=key,
+                    code=key,
+                    windowsVirtualKeyCode=number,
+                )
+            time.sleep(0.2)
+        record = read(full)
+        validate(record)
+        page.text(record["run_id"])
+        page.text(points(primary(record)["uplift"]))
+        page.text("No reliable verdict")
+        page.capture("full_release")
+        page.log["full_release"] = record["run_id"]
+    page.js(
+        "Array.from(document.querySelectorAll('label')).find(e=>e.innerText.trim()==='Study results').click()"
+    )
+    page.text("Can we recover a decision?")
+    page.text("49.69")
+    page.text("45.51%")
+    page.text("Download study results")
+    page.capture("study_results")
+    page.log["study_results_sha256"] = sha((ROOT / "docs/STUDY_RESULTS.md").read_bytes())
+
 
 @contextmanager
 def browser(log, output):

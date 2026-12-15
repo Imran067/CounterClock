@@ -20,3 +20,7 @@ Multiplying each rating by its weight gives **3.75/5 (75/100)** for the submitte
 3. Close with the saved study results in the sidebar. Explain both the strongest comparator and the failure case. Keep DR as the decision estimator. The two handoffs follow the roles in the abstract.
 
 Use the [demo runbook](08_DEMO_RUNBOOK.md), [evidence report](FINAL_REPORT.md), [full archive audit](FULL_OBD.md) and [ablation register](NOVELTY_AND_ABLATIONS.md) for questions. Preserve the submitted PDF. For future presentation material, omit reviewer-directed content and replace claims of known real-world truth with observed benchmark rates and their sampling uncertainty.
+
+## Follow-up evidence for questions
+
+Use [Study results, section 4](STUDY_RESULTS.md) to show why coverage and average prediction error alone are inadequate. The calibrated outer region included the true effect every time but never identified its sign. A historical forecast reduced propensity error by 85–90% but still missed tolerance on 40–46% of rows. The new evidence strengthens the evaluation without establishing a unique algorithm, changing the self-ratings or authorizing deployment. The expanded scoped rehearsal passed with the full saved results. A physically disconnected device check remains pending.

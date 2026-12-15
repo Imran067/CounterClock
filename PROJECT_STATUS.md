@@ -74,3 +74,7 @@ See docs/JUDGING.md and launch scripts/run_demo.sh → Study results. .venv/bin/
 ## Limitation studies • 2026-12-16T00:48:30+05:30 • previous a22d68d
 
 README stress-test commands passed all 200 final simulations and three campaigns. .venv/bin/pytest -q tests/test_limitations.py --tb=short passed five, .venv/bin/ruff check . passed. New regions include zero under hidden assignment. Exact BTS and device-disconnected checks remain open. Next repeat scoped rehearsal.
+
+## Expanded offline rehearsal • 2026-12-16T00:49:45+05:30 • previous 6ed23cd
+
+.venv/bin/pytest -q --tb=short passed 62. .venv/bin/ruff check . passed. .venv/bin/python scripts/offline_smoke.py exited 0 under application restrictions. See artifacts/offline/check-_fko4z66/evidence.json. A namespace probe returned unshare: write failed /proc/self/uid_map: Operation not permitted. Next external evidence needed is the deployed BTS distribution history and a manually disconnected rehearsal per OFFLINE_READINESS.md.

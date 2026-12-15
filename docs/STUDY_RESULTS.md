@@ -37,3 +37,25 @@ We then changed the model predicting rewards on 300 fresh simulations. Each row 
 **Keep DR as the primary estimator.** The main test failed to show improvement. The paired 95% bootstrap interval for the RMSE difference spanned −0.144 to +0.266 pp. The two secondary gains depended on the scenario. Logistic Direct Method did better on reversed rewards and logistic DR with optimistic shrinkage did better at moderate overlap. These simulations establish no real-world gain.
 
 For replication see README.md, docs/FINAL_REPORT.md, docs/FULL_OBD.md and docs/NOVELTY_AND_ABLATIONS.md.
+
+### 4 · Can we recover a decision?
+
+**Hidden bias.** On 100 fresh confounded simulations, all 100 ordinary DR intervals pointed the wrong way. The dashboard withheld every verdict. We tested a separate conservative calculation for independent binary decisions with known constant marginal assignment probabilities. It combines sampling uncertainty with an assumed limit on distortion of the assignment odds.
+
+| Analysis | True effects covered | Mean width (pp) | Intervals excluding zero |
+|---|---:|---:|---:|
+| Ordinary paired DR | 0/100 | 0.72 | 100/100 |
+| Outer region at Λ = 2 | 32/100 | 5.78 | 0/100 |
+| Outer region at Λ = 16 | 100/100 | 49.69 | 0/100 |
+
+The simulated mechanism needed Λ ≈ 15.28. We chose 16 for this calibration study. Real logs cannot supply that assumption. All 100 regions at 16 included both gain and loss. The Sensitivity tab still shows the empirical normalized envelope alone.
+
+**Historical BTS behavior.** We predicted the next minute's item probabilities from the previous minute's logged probabilities and allocated any remaining mass using the frozen prior. We scored only the action shown, across 8,065,473 first-position BTS decisions. Errors here are in probability units.
+
+| Campaign | Frozen mean absolute error | Forecast mean absolute error | Errors above 0.005 with forecast |
+|---|---:|---:|---:|
+| all | 0.13549 | 0.01973 | 45.51% |
+| men | 0.11813 | 0.01134 | 40.31% |
+| women | 0.16844 | 0.01753 | 43.95% |
+
+Average error fell 85–90%, but forecasts sometimes assigned zero probability to items. Exact historical distributions remain unavailable. All six real-data verdicts stay withheld. Neither experiment changes the estimates in the live lab.

@@ -71,3 +71,9 @@ The commands and revisions for these checks are in [the implementation journal](
 | R24, R25 | Verified locally | Git log and both root journals. No push. Original README material remains unstaged. |
 | R26 | Verified study, hypothesis rejected | C01 pairs and thresholds in novelty report. |
 | R27 | Verified for scoped checks, broader rehearsal pending | Follow manual steps in OFFLINE_READINESS.md to assess physical disconnection. |
+
+## Follow-up on unresolved limitations
+
+- The [C01 extension](NOVELTY_AND_ABLATIONS.md) met its calibration criterion in 100 fresh confounded trials. Every DR interval missed the true effect. The separate region at Λ 16 covered it in every trial with 49.69 pp mean width and no definite signs. This leaves DR's coverage failure intact.
+- The [two BTS forecasts](FULL_OBD.md) used past actions and probabilities. Completion reduced average factual propensity error 85–90% against the frozen prior across campaigns. Residual mismatch and predicted zeros prevent exact reconstruction. All six verdicts remain withheld.
+- The [expanded offline rehearsal](../OFFLINE_READINESS.md) exercised full-release saved results and the [follow-up evidence](STUDY_RESULTS.md). Device-wide verification remains open. The scientific contribution is the tested diagnostic comparison. General superiority and first-in-literature originality remain unestablished.
