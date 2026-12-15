@@ -62,3 +62,14 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 ```
 
 Matching synthetic reruns resume saved attempts. Results are in `artifacts/c02/final/summary.json`, `artifacts/c02/metrics.csv`, `artifacts/c02/obd/comparison.csv` and `artifacts/c02/CounterCheck-C02.pdf`.
+
+## Reproduce the paired reward-model comparison
+
+With the locked environment including LightGBM, run the following from the project root.
+
+```bash
+.venv/bin/python scripts/c02_models.py pilot
+.venv/bin/python scripts/c02_models.py final
+```
+
+Inspect `artifacts/c02/models/final/summary.json` and the [registered analysis](docs/NOVELTY_AND_ABLATIONS.md). The script resumes matching saved attempts and refuses changed specifications.

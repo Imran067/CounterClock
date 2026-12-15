@@ -78,3 +78,19 @@ Average absolute gaps to opposite-arm rates, with equal weight per comparison in
 The apparent separation between C02 and DRos is about one millionth of a percentage point. In men’s BTS → Random, C02 widened the gap from DR’s 0.01595 to 0.02879 pp. No superiority follows from these descriptive comparisons. All six original decisions remain withheld. No independent deployment study, per-run uncertainty validation for C02 or universal safety claim is implied.
 
 [Reproduction commands](../README.md#compare-nine-estimators) generate artifacts/c02. The final folder contains a specification, individual attempts, summary and resources. The report script recomputes RMSE, MAE and bias before exporting metrics.csv and CounterCheck-C02.pdf. The OBD folder contains all 54 method-by-direction records. The raw data and generated results stay local.
+
+## C02 model ablation registration • 2026-12-16T00:37:11+05:30
+
+Evaluation extension of C02 v1 above and Su et al. shrinkage. Base 14eb729, scripts/c02_models.py SHA256 7aed22ae616a4220f0d72e5b1724e119e10bb87e659042b1a1b15e96126470bc. Does a regularized logistic interaction fit stabilize predictions in sparse cells enough to lower C02 RMSE versus LightGBM C02 by ≥10%? Require paired percentile 95% upper RMSE difference below zero and zero failures. Primary configs/overlap.yaml, seeds 21000–21099, exact before-population immediate uplift. Secondary reverse reward columns 22000–22099 and moderate overlap strength 4 on 23000–23099. Both models, same logs and folds, all nine methods as above. Compare bias and MAE too. Resample seeds jointly 10,000 times with first seed + 50000 per case. No tuning, replacements or changes to DR. Pilot two preceding seeds per case excluded, 6/6 in 4.98 s including startup. Budget 5 minutes, one CPU thread per fit. Stop after 300 attempts. Run .venv/bin/python scripts/c02_models.py final and retain failures under artifacts/c02/models/final. Exact reruns resume.
+
+### Does changing the reward model help?
+
+All 300 paired attempts completed in 117.37 seconds. Each used 20,000 before rows, three shared folds and fixed policies. The model change replaces trees with regularized logistic regression on action, segment and their interaction. RMSE, bias, mean absolute error and paired intervals below are in percentage points. Each interval describes logistic minus LightGBM C02 RMSE across simulations. It does not quantify uncertainty in a single policy effect.
+
+| Scenario | LightGBM DR RMSE | LightGBM C02 RMSE | Logistic C02 RMSE | Paired 95% interval | Bias, trees → logistic | MAE, trees → logistic |
+|---|---:|---:|---:|---:|---:|---:|
+| Weak overlap | 1.45756 | 0.94692 | 1.00860 | −0.14359 to +0.26606 | +0.53009 → +0.70916 | 0.65988 → 0.84366 |
+| Reversed rewards | 2.19832 | 1.59788 | 0.66993 | −1.34883 to −0.48045 | +0.06174 → +0.05350 | 0.98758 → 0.55183 |
+| Moderate overlap | 0.66158 | 0.63014 | 0.51366 | −0.15886 to −0.07476 | +0.18485 → +0.22122 | 0.50227 → 0.41104 |
+
+The primary criterion failed. RMSE rose 6.51% and the interval included zero. Reversing the two action reward columns changed the effect from −0.72 to +0.72 pp while preserving assignment probabilities. Logistic C02 had 58.07% lower RMSE there, although logistic DM reached 0.62854 pp. At moderate overlap the reduction was 18.48%, with higher absolute bias, and logistic DRos reached 0.48065 pp. Secondary comparisons are descriptive without multiplicity adjustment. Dependence on the reward surface makes an automatic model switch hard to justify. There is no new estimator or real-data improvement claim. The complete 18 combinations per scenario are in artifacts/c02/models/final/summary.json.

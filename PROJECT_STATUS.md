@@ -1,8 +1,8 @@
 # Project status and session handoff
 
-## Current handoff • 12 December 2026, Asia/Kolkata
+## Current handoff • 16 December 2026, Asia/Kolkata
 
-All nine implementation stages exercised locally. Official MVP verified. The two official small-sample OBD runs withheld verdicts. The full data and exact deployed BTS history were not tested. Coverage under confounding failed, and the diagnostic ablation did not support superiority. Automated scoped offline checks passed. Full-device confirmation remains open.
+All nine implementation stages exercised locally. Official MVP verified. The two official small-sample OBD runs withheld verdicts. The full release ran in both directions across three campaigns. All six verdicts were withheld. Exact deployed BTS history remains unavailable. Coverage under confounding failed, and the diagnostic ablation did not support superiority. Automated scoped offline checks passed. Full-device confirmation remains open.
 
 Run `scripts/run_demo.sh` in /home/imran/Documents/CounterClock and open http://127.0.0.1:8501. Start with [measured evidence and R01–R28](docs/FINAL_REPORT.md), [offline scope](OFFLINE_READINESS.md) and [presentation steps](docs/08_DEMO_RUNBOOK.md). See `git log --oneline 72dc64e..b5fb801` for the nine local commits.
 
@@ -62,3 +62,7 @@ Completed all six full-release directions and two sample replications. See docs/
 
 ## C02 • 2026-12-12T15:15:45+05:30 • base 3d7360c
 Nine-method study completed 900/900 simulations and six exploratory full-OBD comparisons. README lists scripts/contrast_study.py and scripts/contrast_report.py commands. 54 tests passed with .venv/bin/python -m pytest -q --tb=short. Read artifacts/c02/CounterCheck-C02.pdf and docs/NOVELTY_AND_ABLATIONS.md. Poor-overlap RMSE improved versus DR with increased bias and no clear benefit over DM or Switch-DR. C02 remains experimental. Before any use in decisions, independently assess uncertainty and broader generalization.
+
+## C02 model comparison • 2026-12-16T00:40:00+05:30 • base 14eb729
+
+In /home/imran/Documents/CounterClock, .venv/bin/python scripts/c02_models.py pilot then final completed 6 and 300 paired trials. .venv/bin/pytest -q tests/test_c02_models.py passed 2. Primary RMSE improvement failed, two secondary improvements documented in docs/NOVELTY_AND_ABLATIONS.md. Next expose findings in the demo.
