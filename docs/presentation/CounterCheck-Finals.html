@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>CounterCheck | Team Sky · Perceptron 2026</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#cad6d9;font:25px/1.4 'Noto Sans',sans-serif;color:#123247;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact}
+section{position:relative;background:#f8f8f2;width:1280px;height:720px;margin:0 auto;break-after:page;padding:42px 72px;counter-increment:page}
+section:last-child{break-after:auto}
+section:after{content:counter(page,decimal-leading-zero);position:absolute;right:72px;bottom:34px;font:bold 18px monospace}
+header,footer,.eyebrow{font:bold 17px/1.3 'Noto Sans',sans-serif;letter-spacing:2px;text-transform:uppercase}
+header{border-bottom:1px solid #9eb6b5;padding-bottom:17px;display:flex;justify-content:space-between}
+footer{position:absolute;bottom:34px;left:72px;font-size:15px;letter-spacing:1px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big{font-family:'Noto Sans Display','Noto Sans',sans-serif;line-height:1.08;letter-spacing:-1.4px;font-weight:800}
+h1{font-size:106px;letter-spacing:-5px;margin:60px 0 18px}
+h2{font-size:55px;margin:36px 0 20px}
+h3{font-size:32px;letter-spacing:-.6px}
+p{max-width:1080px}
+.dark{background:#102e42;color:#faf9f3}
+.dark header{border-color:#4d6d7c}
+em{color:#006d63;font-style:normal;font-weight:bold}
+.dark em,.dark header,.dark .eyebrow{color:#79e1c5}
+.orange{color:#b64521}.dark .orange{color:#ffac7d}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:58px;margin:46px 0 36px}
+.cols>div,.steps>div{border-top:3px solid #00776b;padding-top:20px}
+.dark .cols>div{border-color:#75dabe}
+.cols p,.steps p{font-size:24px;margin-top:13px}
+.big{font-size:84px;letter-spacing:-3px;margin:12px 0}
+small{font-size:21px;line-height:1.45;display:block}
+.note{position:absolute;left:72px;right:72px;bottom:85px;border-left:6px solid #e47645;padding:3px 0 3px 22px;font-size:25px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;margin-top:56px}
+.steps h3{margin:16px 0}
+table{border-collapse:collapse;width:100%;margin:33px 0;font-size:24px}
+td,th{text-align:right;padding:15px 12px;border-bottom:1px solid #abc1bf}
+th{font-size:19px;color:#456471}th:first-child,td:first-child{text-align:left}
+.bar{display:grid;grid-template-columns:310px 1fr 152px;align-items:center;gap:15px;margin:20px 0;font-size:23px}
+.bar b{text-align:right}.track{height:30px;background:#e1e9e5}.track i{display:block;height:100%;background:#00796d}
+.dark .track{background:#284c5f}.dark .track i{background:#78dec6}
+.mix{display:flex;margin:15px 0 12px;color:white;text-align:center;font-weight:bold;line-height:64px;font-size:21px}
+.mix b{background:#006e66}.mix span{background:#4e697e;flex:1}
+a{color:inherit}
+section:nth-of-type(4) .steps{margin-top:32px} .steps p{font-size:22px} section:nth-of-type(7) small{font-size:20px} table{margin:25px 0} td,th{padding:12px} section:nth-of-type(8) .cols{margin-top:24px!important} section:nth-of-type(8) .big{font-size:65px!important} section:nth-of-type(12) h2{font-size:46px} section:nth-of-type(7) h2{font-size:48px} section:nth-of-type(4) h2{font-size:49px}
+</style>
+<body>
+<section class="dark">
+<header><span>Team Sky</span><span>Perceptron 2026 &nbsp; / &nbsp; Theme 2 &nbsp; · &nbsp; Problem 3</span></header>
+<h1>CounterCheck</h1>
+<p style="font-size:46px;line-height:1.24;max-width:950px">Clicks went up. <br><em>Did the policy actually work?</em></p>
+<svg viewBox="0 0 1120 126" width="1110" style="margin:44px 0 15px" aria-label="Two arrows pointing in opposite directions">
+<path d="M0 63 H410 L555 14 H1100 M1072 0 L1100 14 L1072 28" fill="none" stroke="#78dec6" stroke-width="7"/>
+<path d="M410 63 L555 108 H852 M824 94 L852 108 L824 122" fill="none" stroke="#ffac7d" stroke-width="7"/>
+<circle cx="410" cy="63" r="11" fill="#fff"/></svg>
+<footer>Off-policy evaluation &nbsp; / &nbsp; Imran Khandakar &nbsp; + &nbsp; Yogesh Garg</footer>
+</section>
+<section>
+<header><span>CounterCheck &nbsp; / &nbsp; The decision</span><span>Synthetic demonstration &nbsp; · &nbsp; Seed 2026</span></header>
+<h2>Would you keep the new rule?</h2>
+<p>A shop changed how it recommends items. The click rate rose from 3.67% to 6.64%.</p>
+<div class="cols">
+<div><div class="eyebrow">Observed after minus before</div><div class="big"><em>+2.97 pp</em></div><p>Different visitors came to the shop in each period.</p></div>
+<div style="border-color:#c95b33"><div class="eyebrow">Estimated effect on the original audience</div><div class="big orange">−0.91 pp</div><p>About 91 fewer clicks per 10,000 decisions if the original mix stayed fixed.</p></div>
+</div>
+<div class="note">The two numbers answer different questions. Only the second compares the rules on the same audience.</div>
+<footer>20,000 decisions per period &nbsp; / &nbsp; pp = percentage points &nbsp; / &nbsp; Paired DR estimate</footer>
+</section>
+<section>
+<header><span>CounterCheck &nbsp; / &nbsp; Why the sign flips</span><span>Exact simulator expectations</span></header>
+<h2>The shop attracted more frequent clickers</h2>
+<p>The new rule recommends the weaker option 80% of the time, up from 20%. Both customer groups lose clicks under the new rule.</p>
+<div class="cols" style="margin:32px 0 26px">
+<div><h3>Before</h3><div class="mix"><b style="width:20%">20%</b><span>80% light users</span></div><small>One in five visitors is a heavy user.</small></div>
+<div><h3>After</h3><div class="mix"><b style="width:80%">80% heavy users</b><span>20%</span></div><small>Four in five visitors are heavy users.</small></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:38px;font-size:41px;font-weight:bold">
+<div class="orange">−0.72 pp<small>Policy effect</small></div>+<div><em>4.32 pp</em><small>Audience shift</small></div>+<div>0.00 pp<small>Time drift</small></div>=<div>+3.60 pp<small>Expected raw change</small></div></div>
+<footer>Sampling explains the difference between the expected +3.60 pp and the observed +2.97 pp</footer>
+</section>
+<section>
+<header><span>CounterCheck &nbsp; / &nbsp; How it works</span><span>One decision &nbsp; · &nbsp; One observed reward</span></header>
+<h2>How do we estimate the missing outcomes?</h2>
+<p>We use only the original log. Each row records context, the displayed item, its selection probability and whether it earned a click.</p>
+<div class="steps">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Predict</div><h3>Hold out each row</h3><p>Fit on other folds. Predict the expected reward of each rule for the same visitor.</p></div>
+<div><div class="eyebrow">02 &nbsp; / &nbsp; Correct</div><h3>Use actual clicks</h3><p>Weight each prediction error by how likely the rule was to choose the item relative to the logger.</p></div>
+<div><div class="eyebrow">03 &nbsp; / &nbsp; Compare</div><h3>Pair the two rules</h3><p>Subtract their corrected rewards. Resample the same rows for both and check whether evidence is sufficient.</p></div>
+</div>
+<div class="note">We chose doubly robust estimation (DR) before seeing results. Only the evaluator sees simulator truth.</div>
+<footer>Local CPU &nbsp; / &nbsp; Python · Streamlit &nbsp; / &nbsp; DM, IPW, SNIPW and Switch-DR as comparators</footer>
+</section>
+<section class="dark">
+<header><span>CounterCheck &nbsp; / &nbsp; Live demonstration</span><span>Population shift &nbsp; · &nbsp; Simpson</span></header>
+<h2>For the original audience, the rule hurts</h2>
+<p>The estimate and the simulator agree on the direction. The paired 95% bootstrap interval stays below zero.</p>
+<svg viewBox="0 0 1120 263" width="1120" style="margin-top:25px" fill="#fff" font-size="22" aria-label="DR minus 0.914 percentage points with limits minus 1.266 and minus 0.559. True value minus 0.72.">
+<path d="M68 176 H1080 M958 18 V192" stroke="#a6bcc3" stroke-width="2"/>
+<path d="M207 98 H626 M207 78 V118 M626 78 V118" stroke="#80e5ce" stroke-width="7"/>
+<circle cx="416" cy="98" r="13" fill="#80e5ce"/>
+<path d="M531 20 V175" stroke="#ffb285" stroke-width="3" stroke-dasharray="7 6"/>
+<g text-anchor="middle"><text x="207" y="148">−1.266</text><text x="626" y="148">−0.559</text><text x="392" y="55" fill="#80e5ce" font-weight="bold">DR −0.914</text><text x="668" y="36" fill="#ffb285">Exact effect −0.720</text><text x="958" y="222">0 · no change</text><text x="68" y="222">−1.5 pp</text><text x="365" y="222">−1.0</text><text x="661" y="222">−0.5</text></g></svg>
+<div class="note">The binary sensitivity analysis loses a definite sign between odds factors 1.5 and 2. That range addresses hidden selection separately from sampling error.</div>
+<footer>500 paired draws &nbsp; / &nbsp; Predictions held fixed &nbsp; / &nbsp; Normalized sensitivity objective differs from DR</footer>
+</section>
+<section>
+<header><span>CounterCheck &nbsp; / &nbsp; Stress tests</span><span>700 simulations &nbsp; · &nbsp; Seven settings</span></header>
+<h2>When does a narrow interval mislead us?</h2>
+<p>We checked how often the nominal 95% DR interval contained the exact effect. Each setting used 100 independent simulated logs.</p>
+<div style="margin-top:40px">
+<div class="bar">Audience shift<div class="track"><i style="width:97%"></i></div><b>97 / 100</b></div>
+<div class="bar">Weak overlap<div class="track"><i style="width:92%"></i></div><b>92 / 100</b></div>
+<div class="bar">Rare clicks<div class="track"><i style="width:92%"></i></div><b>92 / 100</b></div>
+<div class="bar">Hidden confounding<div class="track"></div><b class="orange">0 / 100</b></div>
+</div>
+<div class="note">When hidden intent affects both exposure and clicks, resampling repeats the bias. CounterCheck withheld all 100 confounded verdicts.</div>
+<footer>B01 &nbsp; / &nbsp; Four selected settings &nbsp; / &nbsp; Remaining three in the appendix</footer>
+</section>
+<section>
+<header><span>CounterCheck &nbsp; / &nbsp; Real-world test</span><span>ZOZO Open Bandit Dataset &nbsp; · &nbsp; F01</span></header>
+<h2>8.96 million decisions. Six verdicts withheld.</h2>
+<p>Across three campaigns, we evaluated the first recommendation slot in both directions. Each estimate compares a replacement policy with its own source log.</p>
+<table>
+<tr><th>Campaign “all”</th><th>DR change</th><th>Paired 95% interval</th><th>Why withhold?</th></tr>
+<tr><td>Random → frozen BTS</td><td>+0.089 pp</td><td>+0.040 to +0.139 pp</td><td>Historical mismatch</td></tr>
+<tr><td>BTS → Random</td><td>−0.143 pp</td><td>−0.175 to −0.109 pp</td><td>Uncertain support</td></tr>
+</table>
+<small>BTS means Bernoulli Thompson sampling. Reverse effective sample size was only 2.33% of logged rows. Observed opposite-arm click rates also have sampling error.</small>
+<div class="note">Before rollout, obtain the deployed probabilities for every available item over time and verify that the logger covered the proposed choices.</div>
+<footer>26,892,285 archive rows &nbsp; / &nbsp; 8,962,550 eligible first-slot decisions &nbsp; / &nbsp; Six-hour block bootstrap</footer>
+</section>
+<section>
+<header><span>CounterCheck &nbsp; / &nbsp; Research contribution</span><span>Signed correction &nbsp; · &nbsp; C02</span></header>
+<h2>Can a rare click have less influence?</h2>
+<p>We shrank the difference between the two policy weights before applying the reward correction. We compared nine methods on the same logs and predictions.</p>
+<div class="cols" style="grid-template-columns:1.5fr 1fr;gap:48px;margin-top:37px">
+<div><div class="eyebrow">Weak overlap &nbsp; / &nbsp; RMSE in percentage points</div>
+<div style="display:grid;grid-template-columns:125px 1fr 85px;gap:15px;align-items:center;font-size:22px;margin-top:20px">
+<span>DR</span><div class="track"><i style="width:94.94%;background:#577182"></i></div>1.3292
+<b>C02</b><div class="track"><i style="width:69.90%"></i></div>0.9787
+<span>DM</span><div class="track"><i style="width:69.55%;background:#577182"></i></div>0.9737
+<span>Switch-DR</span><div class="track"><i style="width:69.54%;background:#577182"></i></div>0.9736</div></div>
+<div><div class="big" style="font-size:72px"><em>26.37%</em></div><p>Lower root mean squared error than DR across 300 weak-overlap runs.</p></div></div>
+<div class="note">Bias increased. Two simpler methods scored slightly better. We kept DR as the primary estimator.</div>
+<footer>900 simulations total &nbsp; / &nbsp; Paired 95% interval for C02 minus DR RMSE &nbsp; −0.530 to −0.175 pp</footer>
+</section>
+<section class="dark">
+<header><span>CounterCheck &nbsp; / &nbsp; The decision</span><span>Team Sky &nbsp; · &nbsp; Perceptron 2026</span></header>
+<h2>What should the team do next?</h2>
+<div class="cols">
+<div><div class="eyebrow">Simulated shop</div><h3 style="font-size:41px;margin:25px 0">Keep the original rule</h3><p>The audience changed. The new rule lowered expected clicks for the original audience, even as the shop’s overall rate rose.</p></div>
+<div><div class="eyebrow">Real recommendation logs</div><h3 style="font-size:41px;margin:25px 0">Request better evidence</h3><p>The deployed probabilities are incomplete. A time-aligned policy history or a randomized test would make the comparison more informative.</p></div>
+</div>
+<div class="note">CounterCheck shows the estimated effect, the assumptions behind it and the reason to withhold a verdict when those assumptions fail.</div>
+<footer>Live demo &nbsp; / &nbsp; Synthetic lab → Evidence checks → Real-data evaluation → Study results</footer>
+</section>
+<section>
+<header><span>Appendix A &nbsp; / &nbsp; Assumptions</span><span>Sampling uncertainty and hidden bias</span></header>
+<h2>Coverage can come at the cost of precision</h2>
+<p>In 100 fresh confounded logs, the true loss was 1.004 pp. We combined binomial uncertainty with a limit Λ on the distortion of assignment odds.</p>
+<table><tr><th>Analysis</th><th>Truth covered</th><th>Mean width</th><th>Excluded zero</th></tr>
+<tr><td>Paired DR</td><td>0/100</td><td>0.72 pp</td><td>100/100</td></tr>
+<tr><td>Outer region at Λ = 2</td><td>32/100</td><td>5.78 pp</td><td>0/100</td></tr>
+<tr><td>Outer region at Λ = 16</td><td>100/100</td><td>49.69 pp</td><td>0/100</td></tr></table>
+<small>The simulator required Λ ≈ 15.28. The region at 16 covered every effect but never identified a direction. This study assumes independent binary decisions and known constant marginal assignment probabilities.</small>
+<footer>C01 follow-up &nbsp; / &nbsp; Other B01 coverage counts &nbsp; · &nbsp; Drift 97 &nbsp; · &nbsp; Action-only model 99 &nbsp; · &nbsp; Uniform replay 96 of 100</footer>
+</section>
+<section>
+<header><span>Appendix B &nbsp; / &nbsp; Policy reconstruction</span><span>8,065,473 BTS decisions</span></header>
+<h2>Can the previous minute predict the next?</h2>
+<p>We averaged the logged probabilities of recently displayed items, then allocated the remaining probability across unseen items using the frozen prior.</p>
+<table><tr><th>Campaign</th><th>Frozen MAE</th><th>Forecast MAE</th><th>Forecast errors above 0.005</th></tr>
+<tr><td>all</td><td>0.13549</td><td>0.01973</td><td>45.51%</td></tr>
+<tr><td>men</td><td>0.11813</td><td>0.01134</td><td>40.31%</td></tr>
+<tr><td>women</td><td>0.16844</td><td>0.01753</td><td>43.95%</td></tr></table>
+<small>Mean absolute error (MAE) fell 85–90% for the probability of the displayed item. The forecast sometimes assigned zero probability to other items. It cannot verify the historical policy.</small>
+<footer>F01 &nbsp; / &nbsp; Exploratory factual prediction only &nbsp; / &nbsp; No forecast used in the policy estimates</footer>
+</section>
+<section>
+<header><span>Appendix C &nbsp; / &nbsp; Model comparison</span><span>C02 &nbsp; · &nbsp; 300 fresh paired datasets</span></header>
+<h2>Changing the reward model had mixed effects</h2>
+<p>We kept the signed correction fixed and changed how rewards were predicted. Each setting used 100 paired logs with identical training folds.</p>
+<table><tr><th>Setting</th><th>LightGBM RMSE</th><th>Logistic RMSE</th><th>Relative change</th></tr>
+<tr><td>Weak overlap · primary</td><td>0.94692 pp</td><td>1.00860 pp</td><td class="orange">6.51% higher</td></tr>
+<tr><td>Reversed rewards</td><td>1.59788 pp</td><td>0.66993 pp</td><td>58.07% lower</td></tr>
+<tr><td>Moderate overlap</td><td>0.63014 pp</td><td>0.51366 pp</td><td>18.48% lower</td></tr></table>
+<small>The primary comparison missed the registered improvement target. Its paired 95% interval for the RMSE difference spanned −0.144 to +0.266 pp. Other methods beat logistic C02 in both secondary settings.</small>
+<footer>C02 &nbsp; / &nbsp; Root mean squared error of the policy effect &nbsp; / &nbsp; No measured click lift</footer>
+</section>
+<section>
+<header><span>Appendix D &nbsp; / &nbsp; Evidence</span><span>CounterCheck &nbsp; · &nbsp; Team Sky</span></header>
+<h2>How to verify the results</h2>
+<div class="cols" style="margin-top:32px">
+<div><h3>Reproduce the demo</h3><p>Use the locked Python 3.12 environment. Run <b>scripts/run_demo.sh</b> and open the Simpson scenario with seed 2026.</p><p>Download the verdict, JSON record and comparison CSV from Exports.</p><p>See the repository README for the exact commands and data preparation.</p></div>
+<div><h3>Methods and data</h3>
+<p><a href="https://arxiv.org/abs/1103.4601">Dudík et al. (2011)</a> · Doubly robust evaluation</p>
+<p><a href="https://proceedings.mlr.press/v119/su20a.html">Su et al. (2020)</a> · Shrinkage in policy evaluation</p>
+<p><a href="https://arxiv.org/abs/2008.07146">Saito et al. (2021)</a> · ZOZO Open Bandit Dataset 1.0, CC BY 4.0. First-slot analysis by Team Sky.</p>
+<p><a href="https://arxiv.org/abs/2102.04543">Dorn &amp; Guo (2023)</a> · Related sensitivity analysis</p>
+</div></div>
+<footer>Project evidence &nbsp; / &nbsp; docs/FINAL_REPORT.md &nbsp; · &nbsp; docs/FULL_OBD.md &nbsp; · &nbsp; docs/NOVELTY_AND_ABLATIONS.md</footer>
+</section>
+</body></html>

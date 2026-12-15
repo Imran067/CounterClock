@@ -1,10 +1,41 @@
 # CounterCheck
 
-CounterCheck estimates how a proposed policy would perform on the same population as a logged policy. Explore a before/after reversal, compare estimators, and see when sparse rewards or poor overlap make a verdict unreliable.
+**Did the new recommendation rule work, or did the audience change?**
 
-The [evaluation report](docs/FINAL_REPORT.md) covers 700 synthetic runs and both directions of the Open Bandit Dataset sample. The [full-release study](docs/FULL_OBD.md) adds all three campaigns and six comparisons. Private source PDFs and generated run directories stay local. You can run the synthetic demo and tests from a fresh clone.
+Team Sky · Perceptron 2026 · Theme 2, Problem 3
 
-For the competition, see the [judging review](docs/JUDGING.md). Choose **Study results** in the sidebar to read or download the [fixed evidence summary](docs/STUDY_RESULTS.md) without loading raw data.
+[**Open the judges’ presentation (PDF)**](docs/presentation/CounterCheck-Finals.pdf) · [Presenter guide](docs/presentation/CounterCheck-Presenter-Guide.pdf) · [One-page rehearsal sheet](docs/presentation/CounterCheck-Rehearsal-Sheet.pdf) · [Results](docs/STUDY_RESULTS.md)
+
+CounterCheck is a local Python and Streamlit application for off-policy evaluation. It estimates how an alternative policy would perform on the original population using logged decisions, rewards and selection probabilities. It reports uncertainty and withholds a verdict when the data cannot support one.
+
+In the default synthetic demo, click rates rise from **3.67% to 6.64%**. Heavy users grew from 20% to 80% of the audience. Holding the original audience fixed, the estimated policy effect is **−0.914 percentage points** with a paired 95% bootstrap interval of −1.266 to −0.559. The exact simulator effect is −0.72 points. Only the evaluator sees that truth.
+
+## Present the project
+
+Use slides 1–9 for the talk and 10–13 for questions. The PDFs are self-contained. The [editable slide source](docs/presentation/CounterCheck-Finals.html) can be reprinted with `.venv/bin/python scripts/render_finals.py` on a prepared Ubuntu machine with Chrome or Chromium and Noto Sans fonts.
+
+| Read or present | What it covers |
+|---|---|
+| [Finals deck](docs/presentation/CounterCheck-Finals.pdf) | The decision, live demo, evidence, research and next steps |
+| [Presenter guide](docs/presentation/CounterCheck-Presenter-Guide.pdf) | Worked examples, charts, setup, speaking notes and judge questions |
+| [Rehearsal sheet](docs/presentation/CounterCheck-Rehearsal-Sheet.pdf) | Four-minute walkthrough and fallback |
+| [Hidden bias explained](docs/presentation/CounterCheck-Hidden-Bias-Explained.pdf) | Sampling uncertainty, odds sensitivity and the cost of wider regions |
+| [Open Bandit Dataset explained](docs/presentation/CounterCheck-Full-OBD-Explained.pdf) | Sample versus full cohorts, six comparisons and historical policy forecasts |
+| [C02 explained](docs/presentation/CounterCheck-C02-Explained.pdf) | Signed weight shrinkage, nine estimators and the reward-model comparison |
+
+## What changed in December 2026
+
+- **Dashboard.** The new Study results page includes a downloadable summary. It works from a fresh clone without the raw dataset. Live synthetic runs and saved reports remain separate.
+- **Real data.** The [full-release study](docs/FULL_OBD.md) processed 26,892,285 archive rows and used 8,962,550 first-slot decisions. Both directions across three campaigns withheld verdicts. Two historical forecasts tested whether preceding-minute behavior explains the mismatch. The second reduced average factual probability error by 85–90% across campaigns. Exact historical distributions remain unknown.
+- **Estimator research.** In [900 simulations](docs/NOVELTY_AND_ABLATIONS.md), signed shrinkage reduced root mean squared error by 26.37% versus DR on the 300 weak-overlap runs. Bias increased and two simpler methods did slightly better. In a further 300 paired comparisons, switching reward models increased primary error by 6.51%. DR remains the primary estimator.
+- **Hidden bias.** The [700-run benchmark](docs/FINAL_REPORT.md) found that ordinary intervals missed all 100 confounded effects. A separate 200-run calibration study tested a conservative region. At an odds factor of 16 it covered all 100 confounded effects, averaged 49.69 percentage points wide and resolved no directions.
+- **Testing and offline use.** The [scoped rehearsal](OFFLINE_READINESS.md) checked live and cached runs, saved full-release results, the new summary and standalone HTML. Device-wide disconnection remains unverified.
+
+## How it works
+
+The simulator separates logged feedback from evaluation truth. The real-data adapter aligns item IDs, time windows and recommendation position. Reward predictions are out of fold. Direct Method, inverse propensity weighting, self-normalized weighting, doubly robust estimation and Switch-DR use the same logged data. Paired resampling preserves the comparison. The app checks support, effective sample size, reward counts and policy mismatch before summarizing evidence.
+
+The binary synthetic sensitivity envelope addresses hidden selection separately from sampling uncertainty. Real-data arm averages are observed benchmarks with sampling error. See [methods and sources](docs/10_SOURCES_AND_VERIFICATION.md) and the [requirements review](docs/JUDGING.md).
 
 ## Run on Ubuntu
 
@@ -20,7 +51,7 @@ countercheck run --config configs/simpson.yaml --output artifacts/new-demo
 scripts/run_demo.sh
 ```
 
-Open http://127.0.0.1:8501 and choose Run analysis. Stop with Ctrl+C. With the prepared environment skip synchronization. Use a fresh output path on repeat runs. Open `artifacts/new-demo/verdict.html` for the standalone report.
+Open http://127.0.0.1:8501. Select **Synthetic lab → Population shift · Simpson → Run analysis**. Inspect **Evidence checks** and **Sensitivity**, then open **Study results** from the sidebar. Stop with Ctrl+C. With the prepared environment skip synchronization. Use a fresh output path on repeat runs. Open `artifacts/new-demo/verdict.html` for the standalone report.
 
 ## Reproduce experiments
 
@@ -49,7 +80,7 @@ uv pip install --python .venv-obp/bin/python -r compat/obp-linux-py310.txt
 .venv/bin/countercheck obd --config configs/obd.yaml --output artifacts/obd
 ```
 
-See [offline readiness](OFFLINE_READINESS.md), [demo runbook](docs/08_DEMO_RUNBOOK.md) and [project status](PROJECT_STATUS.md). The two real-data analyses both withheld a verdict.
+See [offline readiness](OFFLINE_READINESS.md), [demo runbook](docs/08_DEMO_RUNBOOK.md) and [project status](PROJECT_STATUS.md). Raw OBD data, private submission PDFs and generated run folders stay local. The saved real-data viewer needs prepared outputs.
 
 ## Compare nine estimators
 

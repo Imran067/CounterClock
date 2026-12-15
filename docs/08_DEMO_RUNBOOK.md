@@ -1,5 +1,7 @@
 # CounterCheck demo runbook
 
+Open the [finals deck](presentation/CounterCheck-Finals.pdf) in full-screen mode. Use slides 1–4 in the first 90 seconds, switch to the live demo at slide 5, cover slides 6–8 and close on slide 9. Reserve 10–13 for questions. The [presenter guide](presentation/CounterCheck-Presenter-Guide.pdf) and [one-page sheet](presentation/CounterCheck-Rehearsal-Sheet.pdf) work without the server.
+
 ## 1. Purpose and current status
 
 Demonstrate the selected hackathon problem: a before/after reward increase can coexist with a negative policy effect, and off-policy evaluation can clarify the comparison under explicit assumptions. Then show when uncertainty, overlap, or confounding prevents a confident decision.

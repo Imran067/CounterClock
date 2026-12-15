@@ -4,7 +4,7 @@
 
 All nine implementation stages exercised locally. Official MVP verified. The two official small-sample OBD runs withheld verdicts. The full release ran in both directions across three campaigns. All six verdicts were withheld. Exact deployed BTS history remains unavailable. Coverage under confounding failed, and the diagnostic ablation did not support superiority. Automated scoped offline checks passed. Full-device confirmation remains open.
 
-Run `scripts/run_demo.sh` in /home/imran/Documents/CounterClock and open http://127.0.0.1:8501. Start with [measured evidence and R01–R28](docs/FINAL_REPORT.md), [offline scope](OFFLINE_READINESS.md) and [presentation steps](docs/08_DEMO_RUNBOOK.md). See `git log --oneline 72dc64e..b5fb801` for the nine local commits.
+Run `scripts/run_demo.sh` from the project root and open http://127.0.0.1:8501. Start with [measured evidence and R01–R28](docs/FINAL_REPORT.md), [offline scope](OFFLINE_READINESS.md) and [presentation steps](docs/08_DEMO_RUNBOOK.md). See `git log --oneline 72dc64e..b5fb801` for the nine local commits.
 
 ## Stage 1 • 2026-12-12T13:49:42+05:30 • previous revision 72dc64e
 
@@ -78,3 +78,7 @@ README stress-test commands passed all 200 final simulations and three campaigns
 ## Expanded offline rehearsal • 2026-12-16T00:49:45+05:30 • previous 6ed23cd
 
 .venv/bin/pytest -q --tb=short passed 62. .venv/bin/ruff check . passed. .venv/bin/python scripts/offline_smoke.py exited 0 under application restrictions. See artifacts/offline/check-_fko4z66/evidence.json. A namespace probe returned unshare: write failed /proc/self/uid_map: Operation not permitted. Next external evidence needed is the deployed BTS distribution history and a manually disconnected rehearsal per OFFLINE_READINESS.md.
+
+## CounterCheck finals materials • 2026-12-16T01:03:37+05:30 • previous 413a3ba
+
+The [finals deck](docs/presentation/CounterCheck-Finals.pdf) has nine main slides and four appendix slides. README links all six PDFs. .venv/bin/python scripts/render_finals.py rendered the deck. .venv/bin/pytest -q --tb=short passed 62, .venv/bin/ruff check . and .venv/bin/python scripts/validate_kit.py --strict passed. SSH push dry run succeeded. GitHub repository rename requires authenticated administrative access beyond the available Git SSH transport.

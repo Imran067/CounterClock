@@ -2,7 +2,7 @@
 
 ## 1. Product and purpose
 
-**CounterClock_Techfest** is the wider project. **CounterCheck** is the application described in the submitted abstract: a local Python pipeline and Streamlit demonstration answering whether a proposed policy improves reward when only the currently deployed policy's logged actions and outcomes are available.
+**CounterCheck** is the project and application described in the submitted abstract, a local Python pipeline and Streamlit demonstration answering whether a proposed policy improves reward when only the currently deployed policy's logged actions and outcomes are available.
 
 The application must make the distinction between a policy's **value** and a policy's **effect relative to a reference** explicit. It must also show when a before/after difference is misleading and when the evidence is too weak for a verdict.
 

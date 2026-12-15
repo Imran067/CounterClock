@@ -4,7 +4,7 @@ These are explicit engineering choices for the build kit. They do not rewrite th
 
 | ID | Decision | Reason and effect |
 | --- | --- | --- |
-| D01 | CounterCheck is the app name; CounterClock_Techfest is the surrounding project. | The abstract names CounterCheck. No unrelated app or trading agent is required. |
+| D01 | CounterCheck is the app and project name (updated by D28). | The abstract names CounterCheck. No unrelated app or trading agent is required. |
 | D02 | Build a synthetic vertical slice first and preserve the real-data workflow as a required later stage. | Official Problem 3 permits a synthetic dataset; the team's abstract additionally promises OBD. Synthetic success alone does not satisfy all abstract commitments. |
 | D03 | Main runtime is Python 3.12; legacy OBP uses an isolated Python 3.10 environment. | The abstract's old-package risk is real. Native estimators keep the application usable while optional OBP parity/reconstruction remains auditable. This is a deliberate change from the proposed all-OBP Python 3.10 stack. The exact compatibility environment must be resolved locally. |
 | D04 | Native DM/IPW/SNIPW/DR/Switch-DR are the production core, with independent math tests and optional OBP parity. | The formulas are small enough to audit. This avoids forcing an old numerical stack into the modern dashboard. It is not permission to invent new formulas. |
@@ -44,3 +44,5 @@ D25 • 2026-12-12T15:15:45+05:30 • C02 uses signed optimistic shrinkage for r
 D26 • 2026-12-16T00:40:00+05:30 • Keep C02 v1 fixed and vary only its existing reward model within each paired scenario. This extends evaluation under D19 and D25. The failed primary comparison and mixed secondary results leave all production defaults unchanged.
 
 D27 • 2026-12-16T00:48:30+05:30 • Extend C01 with a separate conservative binary diagnostic for known constant nominal probabilities, retaining the original globally normalized MSM and DR. The F01 earlier-minute forecasts assess factual agreement only. They may violate support and are excluded from decision paths.
+
+D28 • 2026-12-16T01:03:37+05:30 • The owner requested CounterCheck as the project name. Use it throughout the current documentation, dashboard and presentations. Retain lowercase countercheck for the Python package and CLI. Historical log paths remain accurate. Share only project-authored presentation materials and aggregated findings, keeping submission PDFs and datasets local.

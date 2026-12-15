@@ -4,7 +4,7 @@
 
 CounterCheck should help a judge or developer understand **what the current evidence says about a policy change**. The first view should show the discrepancy between the naive metric and the matched-population policy estimate, explain it in plain language, and expose the assumptions that matter. Numerical output must come from validated run records.
 
-Use the app title **CounterCheck** and the subtitle **Did the policy actually work?** Mention CounterClock_Techfest only in project metadata. Use a restrained, readable layout with local system fonts, clear contrast, labeled plots, and text alongside color. Avoid decorative animation and dashboard filler.
+Use the app title **CounterCheck** and the subtitle **Did the policy actually work?** Use CounterCheck in project metadata. Use a restrained, readable layout with local system fonts, clear contrast, labeled plots, and text alongside color. Avoid decorative animation and dashboard filler.
 
 ## 2. Pages or tabs
 
