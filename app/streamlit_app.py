@@ -56,12 +56,18 @@ def settings() -> Config:
                 high,
                 sim[name],
                 step,
-                format="percent" if name.startswith("p_heavy_") else None,
+                format="percent" if high == 1.0 and low == 0.0 else None,
                 key=f"{epoch}_{preset}_{name}",
             )
 
         control("p_heavy_before", "Heavy users before", 0.0, 1.0, 0.05)
         control("p_heavy_after", "Heavy users after", 0.0, 1.0, 0.05)
+        st.markdown("**New policy**")
+        control("target_action1_probability", "Chance of showing item 1", 0.0, 1.0, 0.01)
+        st.caption(
+            f"Item 0 gets the remaining {1 - sim['target_action1_probability']:.0%}. "
+            f"The old policy shows item 1 {sim['reference_action1_probability']:.0%} of the time."
+        )
         with st.expander("Logging and rewards", key=f"logging_{epoch}"):
             st.caption("Stronger selection reduces support for some actions in each segment.")
             control("overlap_strength", "Selection by user segment", 0.0, 8.0, 0.25)
@@ -632,7 +638,7 @@ def sensitivity(record: dict, directory: Path) -> None:
 def exports(record: dict, directory: Path) -> None:
     st.subheader("Export this evaluation")
     st.caption(
-        "The CSV stores probability units. The card and plots display effects in percentage points."
+        "Download the comparison as a single CSV. Values are probabilities. The report and plots show effects in percentage points."
     )
     files = {
         "verdict.html": "text/html",
@@ -647,6 +653,7 @@ def exports(record: dict, directory: Path) -> None:
     # Keep the report prominent and separate the data downloads from chart images.
     report_slot = st.container()
     data, charts = st.columns(2)
+    json_exports = st.expander("Reproducibility files (JSON)")
     for name, mime in files.items():
         path = directory / name
         if (
@@ -656,9 +663,12 @@ def exports(record: dict, directory: Path) -> None:
         ):
             path = directory.parent / name
         if path.is_file():
-            slot = (
-                report_slot if name == "verdict.html" else charts if mime == "image/png" else data
-            )
+            slot = {
+                "text/html": report_slot,
+                "text/csv": data,
+                "application/json": json_exports,
+                "image/png": charts,
+            }[mime]
             slot.download_button(
                 "Export Report" if name == "verdict.html" else f"Download {path.name}",
                 path.read_bytes(),
@@ -772,9 +782,7 @@ def preview_panel(cfg: Config) -> None:
             "The logging rule varies by visit. Its observed click rate can differ from "
             "the reference policy’s rate even for the same audience."
         )
-    st.caption(
-        "Use the sidebar to adjust the scenario and audience. Actual sample shares may vary."
-    )
+    st.caption("Adjust the audience or new policy in the sidebar. Actual sample shares may vary.")
 
 
 def synthetic() -> None:
